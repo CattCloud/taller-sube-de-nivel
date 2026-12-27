@@ -114,11 +114,14 @@
       template.split('\n').forEach(function (line) {
         var drop = false;
         var parts = { text: line, view: line };
-        (line.match(/\{[\w.]+\}/g) || []).forEach(function (token) {
+        (line.match(/\{[\w.]+\??\}/g) || []).forEach(function (token) {
           var key = token.slice(1, -1), t, v;
+          var optional = key.slice(-1) === '?';
+          if (optional) key = key.slice(0, -1);
           if (key.indexOf('.') > -1) {
             var f = code[scope.dataset.adapt + ':' + key];
             if (f) { t = f.text; var n = f.lines; v = '«' + key + ' · ' + n + (n === 1 ? ' línea»' : ' líneas»'); }
+            else if (optional) { t = v = ''; drop = true; out.text.pop(); out.view.pop(); }
             else { t = v = '[pega aquí tu ' + key + ']'; files.push(key); }
           } else {
             t = value(scope, key);
@@ -141,7 +144,8 @@
         });
         if (!drop) { out.text.push(parts.text); out.view.push(parts.view); }
       });
-      return { text: out.text.join('\n'), view: out.view.join('\n'), need: need, files: files };
+      var tidy = function (a) { return a.join('\n').replace(/\n{3,}/g, '\n\n').trim(); };
+      return { text: tidy(out.text), view: tidy(out.view), need: need, files: files };
     };
   }
 
@@ -201,13 +205,14 @@
   // Archivos: se leen en el navegador, no salen de la computadora
   document.querySelectorAll('[data-files]').forEach(function (input) {
     var scope = input.closest('.adapt');
-    var names = input.dataset.files.split(' ');
+    var all = input.dataset.files.split(' ');
+    var names = all.map(function (n) { return n.replace('?', ''); });
     var listEl = input.closest('.field').querySelector('.files');
     var wrong = [];
     function paint() {
-      listEl.innerHTML = names.map(function (n) {
+      listEl.innerHTML = names.map(function (n, i) {
         var f = code[scope.dataset.adapt + ':' + n];
-        return '<li class="' + (f ? 'ok' : '') + '"><code>' + n + '</code> ' + (f ? 'listo, ' + f.lines + (f.lines === 1 ? ' línea' : ' líneas') : 'falta') + '</li>';
+        return '<li class="' + (f ? 'ok' : '') + '"><code>' + n + '</code> ' + (f ? 'listo, ' + f.lines + (f.lines === 1 ? ' línea' : ' líneas') : all[i].slice(-1) === '?' ? 'solo si ya lo creaste (paso 6)' : 'falta') + '</li>';
       }).join('') + wrong.map(function (n) {
         return '<li class="bad">No usé <code>' + esc(n) + '</code>: el nombre debe ser ' + names.join(', ') + '.</li>';
       }).join('');

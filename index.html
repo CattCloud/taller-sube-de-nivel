@@ -152,8 +152,8 @@ git commit -m "punto de partida del taller"</pre>
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
     <div class="field">
-      <p class="field-name" id="inf-l">Tus 3 archivos, juntos</p>
-      <label class="pick"><input type="file" multiple accept=".html,.css,.js" data-files="index.html styles.css script.js" aria-describedby="inf-l"><span>Elegir archivos</span></label>
+      <p class="field-name" id="inf-l">Tus archivos, juntos</p>
+      <label class="pick"><input type="file" multiple accept=".html,.css,.js" data-files="index.html styles.css script.js estilos.js?" aria-describedby="inf-l"><span>Elegir archivos</span></label>
       <ul class="files" aria-live="polite"></ul>
     </div>
   </div>
@@ -180,7 +180,10 @@ styles.css:
 {styles.css}
 
 script.js:
-{script.js}</pre>
+{script.js}
+
+estilos.js:
+{estilos.js?}</pre>
   </div>
   </div>
   <p>Tus archivos se leen en tu navegador y no se envían a ningún lado. Si los cambias, vuelve a elegirlos. También puedes pegarlos a mano donde están los corchetes.</p>
@@ -307,6 +310,7 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
   <p class="where">Paso 6 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia el aspecto</h1>
   <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en el paso siguiente.</p>
+  <p>Aquí tu juego pasa a tener dos archivos de JavaScript: <code>estilos.js</code> guarda los colores y <code>script.js</code> las funciones. El orden en <code>index.html</code> importa: <code>estilos.js</code> va primero, porque <code>script.js</code> usa sus colores apenas carga.</p>
 
   <div class="adapt" data-adapt="aspecto">
   <div class="maker">
@@ -326,12 +330,14 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
 Usa los colores y la fuente de la temática que elegí.
 Cambia esto de la propuesta: {ajuste}.
 
-Primero solo el aspecto. Dame los cambios de styles.css:
-- fondo de la página,
-- colores de la tarjeta, el título, el botón y el input,
-- una fuente de Google Fonts que combine. Dame también su línea &lt;link&gt; y dónde pegarla en index.html.
+Cambia solo el aspecto. No cambies textos, tamaños, estructura ni la lógica del juego. Cuida que todo se lea bien sobre su fondo.
 
-Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estructura: solo colores, fondo y fuente. Dame cada regla de CSS completa, para reemplazarla entera, y dime cuál reemplaza.</pre>
+Dame, en este orden:
+1. styles.css: esta vez el archivo completo, con todas mis reglas, sin quitar ninguna. Lo voy a reemplazar entero.
+2. index.html: la línea &lt;link&gt; de la fuente de Google Fonts y dónde pegarla.
+3. Un archivo nuevo, estilos.js, con los colores que hoy están escritos en script.js (mensajes, borde y sombra de la tarjeta), cada uno en una const con un nombre claro. Dámelo completo.
+4. index.html: la línea &lt;script&gt; para cargar estilos.js antes de script.js. Explícame en dos líneas por qué importa el orden.
+5. script.js: no lo reescribas. Dime qué línea reemplazo y por cuál, para usar esas constantes en lugar de los colores escritos.</pre>
   </div>
   </div>
 
@@ -339,7 +345,11 @@ Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estruct
   <ul class="check">
     <li>El fondo, los colores y la fuente cambiaron.</li>
     <li>Todos los textos se leen bien sobre su fondo.</li>
-    <li>El juego funciona igual que antes.</li>
+    <li>La primera regla de <code>styles.css</code> empieza con <code>*</code>.</li>
+    <li>En <code>index.html</code>, <code>estilos.js</code> está antes de <code>script.js</code>.</li>
+    <li>Los mensajes y el brillo al ganar usan los colores nuevos.</li>
+    <li>El juego funciona igual que antes y la consola no muestra errores.</li>
+    <li>Cambiaste a mano un color del botón en <code>styles.css</code> y viste el resultado.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: aspecto"</code>.</li>
   </ul>
 
@@ -354,17 +364,15 @@ Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estruct
   <div class="prompt">
 <pre>Ahora los textos, con la misma temática:
 1. En index.html: el título, el subtítulo, el placeholder del input y el texto de los dos botones.
-2. En script.js: los textos y colores que le paso a mostrarMensaje(), los textos que devuelve obtenerPista(), y los colores de la tarjeta al ganar y al reiniciar, para que combinen con el nuevo diseño.
+2. En script.js: los textos que le paso a mostrarMensaje() y los que devuelve obtenerPista(), con sus emojis.
 
-Usa los mismos colores que pusiste en styles.css.
-No cambies la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
+No cambies colores ni la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
   </div>
 
   <h2>Revisa</h2>
   <ul class="check">
     <li>El título, el subtítulo y los botones usan tu temática.</li>
     <li>Las pistas y los mensajes cambiaron.</li>
-    <li>Al ganar y al reiniciar, los colores de la tarjeta combinan con tu diseño.</li>
     <li>Hiciste commit: <code>git commit -m "tema: textos y mensajes"</code>.</li>
   </ul>
 
@@ -485,7 +493,7 @@ Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de m
 git commit -m "mejoras del taller"
 git push</pre>
   </div>
-  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code> y <code>script.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>.</p>
+  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code>, <code>script.js</code> y <code>estilos.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>.</p>
 
   <h2>Tu presentación</h2>
   <ol>
@@ -527,8 +535,8 @@ git push</pre>
       <label class="inline"><input type="checkbox" name="sinerror" value="no hay error"> No hay error</label>
     </div>
     <div class="field">
-      <p class="field-name" id="scf-l">Tu script.js</p>
-      <label class="pick"><input type="file" accept=".html,.css,.js" data-files="script.js" aria-describedby="scf-l"><span>Elegir archivos</span></label>
+      <p class="field-name" id="scf-l">Tus archivos de JavaScript</p>
+      <label class="pick"><input type="file" multiple accept=".html,.css,.js" data-files="script.js estilos.js?" aria-describedby="scf-l"><span>Elegir archivos</span></label>
       <ul class="files" aria-live="polite"></ul>
     </div>
   </div>
@@ -540,6 +548,9 @@ git push</pre>
 
 Este es mi script.js como está ahora:
 {script.js}
+
+estilos.js:
+{estilos.js?}
 
 Dime cuál es la causa y dame solo la corrección.</pre>
   </div>

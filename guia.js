@@ -238,15 +238,20 @@
     paint();
   });
 
-  // Paso 4: Rápido / Con tus gustos
-  function setMode(m) {
-    document.querySelectorAll('.mode').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
-    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== m; });
-  }
-  document.querySelectorAll('.mode').forEach(function (b) {
-    b.addEventListener('click', function () { state.mode = b.dataset.mode; save(); setMode(state.mode); });
+  // Pasos con dos caminos (4 y 10): cada uno recuerda el suyo
+  state.modes = state.modes || {};
+  document.querySelectorAll('.modes').forEach(function (group) {
+    var stop = group.closest('.stop');
+    var buttons = Array.prototype.slice.call(group.querySelectorAll('.mode'));
+    function setMode(m) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
+      stop.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== m; });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { state.modes[stop.id] = b.dataset.mode; save(); setMode(b.dataset.mode); });
+    });
+    setMode(state.modes[stop.id] || buttons[0].dataset.mode);
   });
-  setMode(state.mode || 'rapido');
 
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {

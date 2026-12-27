@@ -549,27 +549,48 @@ Reglas fijas:
 <section class="stop" id="paso-10" data-n="10" data-block="Tu mejora" data-title="Tu propia mejora">
   <p class="where">Paso 10 de 11 <span>Tu mejora</span></p>
   <h1 tabindex="-1">Tu propia mejora</h1>
-  <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
+  <p class="lead">Esta la decides tú. Si ya tienes una idea, escríbela. Si no se te ocurre ninguna, la IA te hace unas preguntas y te propone tres.</p>
 
-  <div class="adapt" data-adapt="mejora">
+  <div class="modes" role="group" aria-label="Cómo quieres elegir tu mejora">
+    <button type="button" class="mode" data-mode="idea" aria-pressed="true">Ya tengo una idea</button>
+    <button type="button" class="mode" data-mode="ayuda" aria-pressed="false">Ayúdame a elegir</button>
+  </div>
+
+  <div data-panel="idea" class="adapt" data-adapt="mejora">
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
     <div class="field">
       <label class="field-name" for="mejora">Tu mejora <small>una o dos frases</small></label>
       <textarea id="mejora" name="mejora" rows="3" data-req="describe tu mejora"></textarea>
     </div>
-    <div class="field">
-      <p class="field-name">Si no tienes una idea, toca una</p>
-      <div class="chips">
-        <button type="button" class="chip" data-set="mejora">Límite de intentos con vidas y un «Game Over»</button>
-        <button type="button" class="chip" data-set="mejora">Niveles de dificultad: del 1 al 50, del 1 al 100 y del 1 al 500</button>
-        <button type="button" class="chip" data-set="mejora">Un sonido o una animación al ganar y al perder</button>
-        <button type="button" class="chip" data-set="mejora">Historial con pastillas de color según si el intento fue alto o bajo</button>
-      </div>
-    </div>
   </div>
   <div class="prompt">
 <pre>Quiero agregar esta mejora a mi juego: {mejora}
+
+Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de mi código tocarías. Espera a que te diga «sí».</pre>
+  </div>
+  </div>
+
+  <div data-panel="ayuda" class="adapt" data-adapt="mejora-ayuda">
+  <h2>1 · Responde y recibe propuestas</h2>
+  <div class="prompt">
+<pre>Quiero agregar una mejora propia a mi juego, pero no sé cuál. Hazme un cuestionario y espera mis respuestas. Todas las preguntas en un solo mensaje, con 4 opciones con letra pensadas para mi temática y explicadas en una línea:
+1. Qué quiero que sienta quien juega.
+2. Qué parte del juego me gustaría cambiar.
+3. Qué le falta hoy a mi juego.
+
+Cuando responda, propónme 3 mejoras distintas entre sí que salgan de mis respuestas y que mi juego todavía no tenga. Para cada una dame: nombre, qué vería el jugador y qué parte de mi código cambiaría, en una línea cada cosa. Deben ser pequeñas: que un principiante pueda agregarlas en 15 minutos y explicarlas. Responde corto y numerado. Todavía no escribas código.</pre>
+  </div>
+  <p>Responde con las letras, por ejemplo <code>1a 2c 3b</code>. Si ninguna propuesta te convence, pídele otras tres.</p>
+  <h2>2 · Elige una</h2>
+  <div class="maker">
+    <div class="field">
+      <label class="field-name" for="eleccion10">¿Cuál elegiste? <small>el número y, si quieres, algún cambio</small></label>
+      <input type="text" id="eleccion10" name="eleccion10" data-req="escribe cuál elegiste" placeholder="la 2, pero con tres vidas" autocomplete="off">
+    </div>
+  </div>
+  <div class="prompt">
+<pre>De las mejoras, elijo: {eleccion10}
 
 Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de mi código tocarías. Espera a que te diga «sí».</pre>
   </div>
@@ -698,7 +719,7 @@ Lo que ya sé: variables con let y const, if / else, funciones con parámetros y
 Reglas para todas tus respuestas:
 1. Trabaja solo sobre mi código. No cambies los nombres de mis variables, funciones ni id.
 2. No reescribas mis archivos completos, salvo que te lo pida. Dame solo el código nuevo o el que cambia.
-3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto: después de qué línea va o qué línea reemplaza.
+3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto: después de qué línea va o qué línea reemplaza. Si el cambio va dentro de una función que ya existe, dame esa función completa para reemplazarla entera.
 4. Usa JavaScript sencillo. Si necesitas algo que no está en mi lista, úsalo y explícalo en una o dos líneas.
 5. No uses librerías ni archivos nuevos, salvo que yo lo pida.
 6. Al final, dime cómo probar que funcionó, en pasos cortos.

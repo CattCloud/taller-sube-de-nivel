@@ -40,7 +40,7 @@
   </ul>
 
   <h2>Cómo usar la guía</h2>
-  <p>Son 11 pasos. Cada uno trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada paso usa lo que dejó el anterior.</p>
+  <p>Son 12 pasos. Cada uno trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada paso usa lo que dejó el anterior.</p>
   <p>La guía recuerda dónde te quedaste. Si cambias de ventana o cierras la pestaña, al volver se abre en tu paso.</p>
 </section>
 
@@ -63,7 +63,7 @@
 
 <!-- ============ BLOQUE 1 ============ -->
 <section class="stop" id="paso-1" data-n="1" data-block="Punto de partida" data-title="Ten tu juego listo">
-  <p class="where">Paso 1 de 11 <span>Punto de partida</span></p>
+  <p class="where">Paso 1 de 12 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Ten tu juego listo</h1>
   <p class="lead">Necesitas el juego como quedó al final del Lab 11: la tarjeta, las pistas, el historial y el botón para jugar de nuevo.</p>
   <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. Después pasas las mejoras a tu propio juego.</p>
@@ -91,7 +91,7 @@
 </section>
 
 <section class="stop" id="paso-2" data-n="2" data-block="Punto de partida" data-title="Recorre el código">
-  <p class="where">Paso 2 de 11 <span>Punto de partida</span></p>
+  <p class="where">Paso 2 de 12 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Recorre el código</h1>
   <p class="lead">Antes de pedirle cambios a la IA, ubica las cuatro funciones de <code>script.js</code>. Son las que vas a explicar en tu presentación.</p>
 
@@ -113,7 +113,7 @@
 
 <!-- ============ BLOQUE 2 ============ -->
 <section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="El flujo">
-  <p class="where">Paso 3 de 11 <span>Cómo trabajar con IA</span></p>
+  <p class="where">Paso 3 de 12 <span>Cómo trabajar con IA</span></p>
   <h1 tabindex="-1">El flujo</h1>
   <p class="lead">La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites los mismos ocho pasos.</p>
 
@@ -145,7 +145,7 @@ git commit -m "punto de partida del taller"</pre>
 </section>
 
 <section class="stop" id="paso-4" data-n="4" data-block="Cómo trabajar con IA" data-title="Dale contexto a la IA">
-  <p class="where">Paso 4 de 11 <span>Cómo trabajar con IA</span></p>
+  <p class="where">Paso 4 de 12 <span>Cómo trabajar con IA</span></p>
   <h1 tabindex="-1">Dale contexto a la IA</h1>
   <p class="lead">Abre un chat nuevo en tu asistente y pega este prompt con tus tres archivos. Las reglas que pone valen para toda la conversación.</p>
 
@@ -200,7 +200,7 @@ estilos.js:
 
 <!-- ============ BLOQUE 3 ============ -->
 <section class="stop" id="paso-5" data-n="5" data-block="Tu temática" data-title="Elige tu temática">
-  <p class="where">Paso 5 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 5 de 12 <span>Tu temática</span></p>
   <h1 tabindex="-1">Elige tu temática</h1>
   <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y sigue con el paso 6. Si no, pide propuestas.</p>
 
@@ -308,7 +308,7 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
 </section>
 
 <section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia el aspecto">
-  <p class="where">Paso 6 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 6 de 12 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia el aspecto</h1>
   <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en el paso siguiente.</p>
   <p>Aquí tu juego pasa a tener dos archivos de JavaScript: <code>estilos.js</code> guarda los colores y <code>script.js</code> las funciones. El orden en <code>index.html</code> importa: <code>estilos.js</code> va primero, porque <code>script.js</code> usa sus colores apenas carga.</p>
@@ -359,7 +359,7 @@ Dame, en este orden:
 </section>
 
 <section class="stop" id="paso-7" data-n="7" data-block="Tu temática" data-title="Cambia los textos y mensajes">
-  <p class="where">Paso 7 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 7 de 12 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia los textos y mensajes</h1>
   <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
 
@@ -389,32 +389,51 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   </div>
   </div>
 
-  <h2>Guarda tu contexto</h2>
-  <p>La IA olvida cuando el chat se llena o abres otro. Un archivo de contexto guarda lo que decidiste, y lo controlas tú. El código dice cómo está tu juego; este archivo dice qué elegiste.</p>
-  <div class="prompt">
-<pre>Crea un archivo contexto.md con lo que decidimos hasta ahora: mi temática, los colores, la fuente, el estilo de los textos (con o sin emojis), mis archivos y para qué sirve cada uno, los nombres de las constantes de estilos.js, las reglas de trabajo y lo que falta hacer. Máximo 30 líneas. Dame solo el contenido del archivo.</pre>
-  </div>
-  <p>En VS Code crea el archivo <code>contexto.md</code> en la carpeta de tu juego, pega la respuesta y guarda.</p>
-
   <h2>Revisa</h2>
   <ul class="check">
     <li>El título, el subtítulo y los botones usan tu temática.</li>
     <li>Las pistas y los mensajes cambiaron.</li>
     <li>Sin mirar el código, entiendes por la pista si estás cerca o lejos.</li>
-    <li>Tienes <code>contexto.md</code> en la carpeta de tu juego.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: textos y mensajes"</code>.</li>
   </ul>
 
   <p class="tip"><strong>Consejo</strong> Juega una ronda completa. Hay mensajes que solo aparecen al ganar o al escribir un dato inválido.</p>
 </section>
 
+<!-- ============ MEMORIA ============ -->
+<section class="stop" id="paso-contexto" data-n="8" data-block="Memoria del proyecto" data-title="Guarda tu contexto">
+  <p class="where">Paso 8 de 12 <span>Memoria del proyecto</span></p>
+  <h1 tabindex="-1">Guarda tu contexto</h1>
+  <p class="lead">La IA olvida cuando el chat se llena o abres otro. Un archivo de contexto guarda lo que decidiste, y lo controlas tú.</p>
+  <p>El código dice cómo está tu juego y cambia todo el tiempo. Este archivo guarda lo estable: qué elegiste y con qué reglas quieres trabajar.</p>
+
+  <h2>1 · Pide el archivo</h2>
+  <div class="prompt">
+<pre>Crea un archivo contexto.md solo con lo que casi no cambia: mi temática, los colores, la fuente, el estilo de los textos (con o sin emojis) y las reglas de trabajo. No pongas listas de funciones, constantes ni pendientes: eso se ve en mi código. Máximo 15 líneas. Dame solo el contenido del archivo.</pre>
+  </div>
+  <p>En VS Code crea el archivo <code>contexto.md</code> en la carpeta de tu juego, pega la respuesta y guarda. Léelo y corrige lo que no sea cierto.</p>
+
+  <h2>2 · Guarda y abre un chat nuevo</h2>
+  <div class="prompt" data-kind="Terminal">
+<pre>git add .
+git commit -m "contexto del proyecto"</pre>
+  </div>
+  <p>Ahora abre un chat nuevo y preséntale tu proyecto con <a href="#chat-lleno">el prompt para continuar en otro chat</a>. Después vuelve aquí.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li><code>contexto.md</code> está en la carpeta de tu juego y lo leíste.</li>
+    <li>En el chat nuevo, la IA dijo tu temática sin que se la escribieras.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Actualízalo solo si cambias una decisión, como la temática o los colores. Sirve con cualquier asistente.</p>
+</section>
+
 <!-- ============ BLOQUE 4 ============ -->
-<section class="stop" id="paso-8" data-n="8" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
-  <p class="where">Paso 8 de 11 <span>Acceso y puntajes</span></p>
+<section class="stop" id="paso-8" data-n="9" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
+  <p class="where">Paso 9 de 12 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
-
-  <p class="tip"><strong>Antes de empezar</strong> Abre un chat nuevo, para que no se llene a mitad de camino. Usa <a href="#chat-lleno">el prompt para continuar en otro chat</a> y vuelve aquí.</p>
 
   <h2>1 · Los textos</h2>
   <div class="prompt">
@@ -468,8 +487,8 @@ Reglas fijas:
   <p class="tip"><strong>Consejo</strong> La IA te dará HTML, CSS y JavaScript. Pega cada bloque en su archivo, en el orden que indique.</p>
 </section>
 
-<section class="stop" id="paso-9" data-n="9" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
-  <p class="where">Paso 9 de 11 <span>Acceso y puntajes</span></p>
+<section class="stop" id="paso-9" data-n="10" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
+  <p class="where">Paso 10 de 12 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Agrega la tabla de puntajes</h1>
   <p class="lead">Al ganar, tu nombre y tus intentos entran a una tabla con los cinco mejores puntajes.</p>
   <p>Esta mejora usa tres cosas que no vimos en clase. La IA te explicará cada una, y conviene que leas esa explicación porque te la pueden preguntar en la presentación.</p>
@@ -518,11 +537,6 @@ Reglas fijas:
 - Usa los nombres de constantes que ya existen en estilos.js.</pre>
   </div>
 
-  <h2>Actualiza tu contexto</h2>
-  <div class="prompt">
-<pre>Actualiza mi contexto.md con lo que agregamos: la bienvenida y la tabla de puntajes, los nombres nuevos de funciones, id y constantes, y lo que falta hacer. Máximo 40 líneas. Dame el archivo completo.</pre>
-  </div>
-
   <h2>Revisa</h2>
   <ul class="check">
     <li>La IA te preguntó antes de escribir código y respetó tus respuestas.</li>
@@ -530,7 +544,6 @@ Reglas fijas:
     <li>La tabla está ordenada de menos a más intentos.</li>
     <li>Recargas la página y los puntajes siguen ahí.</li>
     <li>«Cambiar jugador» vuelve a la bienvenida y empieza una partida limpia.</li>
-    <li>Actualizaste <code>contexto.md</code>.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tabla de puntajes"</code>.</li>
   </ul>
 
@@ -538,8 +551,8 @@ Reglas fijas:
 </section>
 
 <!-- ============ BLOQUE 5 ============ -->
-<section class="stop" id="paso-10" data-n="10" data-block="Tu mejora" data-title="Tu propia mejora">
-  <p class="where">Paso 10 de 11 <span>Tu mejora</span></p>
+<section class="stop" id="paso-10" data-n="11" data-block="Tu mejora" data-title="Tu propia mejora">
+  <p class="where">Paso 11 de 12 <span>Tu mejora</span></p>
   <h1 tabindex="-1">Tu propia mejora</h1>
   <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
 
@@ -579,8 +592,8 @@ Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de m
 </section>
 
 <!-- ============ CIERRE ============ -->
-<section class="stop" id="paso-11" data-n="11" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
-  <p class="where">Paso 11 de 11 <span>Cierre</span></p>
+<section class="stop" id="paso-11" data-n="12" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
+  <p class="where">Paso 12 de 12 <span>Cierre</span></p>
   <h1 tabindex="-1">Sube tu juego y prepara tu presentación</h1>
   <p class="lead">Sube todo a GitHub y ensaya tus tres minutos.</p>
 
@@ -677,6 +690,10 @@ Dime cuál es la causa y dame solo la corrección.</pre>
       <label class="field-name" for="mitema">Tu temática <small>solo si todavía no tienes contexto.md</small></label>
       <input type="text" id="mitema" name="mitema" autocomplete="off">
     </div>
+    <div class="field">
+      <label class="field-name" for="estaba">¿En qué estabas? <small>opcional</small></label>
+      <input type="text" id="estaba" name="estaba" placeholder="la tabla de puntajes" autocomplete="off">
+    </div>
   </div>
   <div class="prompt">
 <pre>Actúa como mi tutor de programación. Soy estudiante principiante y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript. Venimos de otro chat.
@@ -690,6 +707,7 @@ Reglas para todas tus respuestas:
 6. Responde en español.
 
 Mi temática es: {mitema}.
+Estaba trabajando en: {estaba}.
 Por ahora no cambies nada: confirma en 3 líneas la temática y qué hace el juego.
 
 contexto.md:

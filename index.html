@@ -772,9 +772,14 @@ estilos.js:
 <section class="stop" id="entender" data-aid data-block="Siempre a mano" data-title="Para entender tu código" data-short="Entender">
   <p class="where">Siempre a mano</p>
   <h1 tabindex="-1">Para entender tu código</h1>
-  <p class="lead">Úsalo con cualquier función que la IA haya escrito y no puedas explicar con tus palabras.</p>
+  <p class="lead">Úsalo con cualquier parte del código que no puedas explicar con tus palabras. La IA también sirve para aprender, no solo para programar.</p>
 
-  <div class="adapt" data-adapt="entender">
+  <div class="modes" role="group" aria-label="Qué quieres entender">
+    <button type="button" class="mode" data-mode="funcion" aria-pressed="true">Una función de mi juego</button>
+    <button type="button" class="mode" data-mode="concepto" aria-pressed="false">Algo que no conozco</button>
+  </div>
+
+  <div data-panel="funcion" class="adapt" data-adapt="entender">
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
     <fieldset class="field" data-need="funcion">
@@ -796,7 +801,39 @@ estilos.js:
   </div>
   </div>
 
-  <p class="tip"><strong>Consejo</strong> Después de leer la respuesta, escribe encima de la función un comentario con tu propia explicación. Si no te sale, vuelve a preguntar.</p>
+  <div data-panel="concepto" class="adapt" data-adapt="concepto">
+  <p>Para lo que no vimos en clase, como <code>localStorage</code> o un audio. Pégalo en un chat nuevo, sin «Empezar un chat», para no mezclarlo con el de tu juego.</p>
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="concepto">¿Qué quieres entender? <small>si no sabes cómo se llama, escribe «este código»</small></label>
+      <input type="text" id="concepto" name="concepto" data-req="escribe qué quieres entender" placeholder="cómo se reproduce un audio" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-name" for="codigo">El código donde aparece <small>opcional, solo las líneas que no entiendes</small></label>
+      <textarea id="codigo" name="codigo" rows="4" spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div class="prompt">
+<pre>Actúa como mi instructor de programación. Soy estudiante de un primer curso de desarrollo web y encontré en mi juego algo que no vimos en clase. Quiero entenderlo, no que cambies mi código.
+
+Lo que ya sé: variables con let y const, if / else, funciones con parámetros y return, getElementById, textContent, style y addEventListener.
+
+Quiero entender: {concepto}
+Aparece en este código: {codigo}
+
+Usa un lenguaje claro y directo. Si necesitas una palabra técnica, explícala la primera vez. No me hables como a un niño ni uses comparaciones largas. Sigue este orden:
+1. Qué es y para qué sirve, en 2 o 3 líneas.
+2. El ejemplo más pequeño posible, fuera de mi juego, para copiarlo y probarlo.
+3. Ese ejemplo explicado línea por línea.
+4. Si te pasé código, qué hace ahí y qué pasaría si lo quito.
+5. Un error común de quien recién empieza.
+
+Al final hazme 2 preguntas cortas para comprobar que lo entendí. Espera mis respuestas y corrígeme.</pre>
+  </div>
+  </div>
+
+  <p class="tip"><strong>Consejo</strong> Después de leer la respuesta, escribe encima de ese código un comentario con tu propia explicación. Si no te sale, vuelve a preguntar.</p>
 </section>
 
 </main>

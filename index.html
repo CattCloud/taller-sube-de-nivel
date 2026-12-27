@@ -16,7 +16,7 @@
   <a class="sign-title" href="#inicio">Sube de nivel tu juego</a>
   <span class="sign-where" id="signWhere"></span>
   <a class="sign-help" href="#si-falla"><span class="long">¿Algo falló?</span><span class="short">Falló</span></a>
-  <a class="sign-help" href="#chat-lleno"><span class="long">¿Chat lleno?</span><span class="short">Chat</span></a>
+  <a class="sign-help" href="#empezar-chat"><span class="long">Empezar un chat</span><span class="short">Chat</span></a>
   <a class="sign-help" href="#entender"><span class="long">Entender el código</span><span class="short">Entender</span></a>
 </header>
 
@@ -40,7 +40,7 @@
   </ul>
 
   <h2>Cómo usar la guía</h2>
-  <p>Son 12 pasos. Cada uno trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada paso usa lo que dejó el anterior.</p>
+  <p>Son 11 pasos. Cada uno trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada paso usa lo que dejó el anterior.</p>
   <p>La guía recuerda dónde te quedaste. Si cambias de ventana o cierras la pestaña, al volver se abre en tu paso.</p>
 </section>
 
@@ -63,7 +63,7 @@
 
 <!-- ============ BLOQUE 1 ============ -->
 <section class="stop" id="paso-1" data-n="1" data-block="Punto de partida" data-title="Ten tu juego listo">
-  <p class="where">Paso 1 de 12 <span>Punto de partida</span></p>
+  <p class="where">Paso 1 de 11 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Ten tu juego listo</h1>
   <p class="lead">Necesitas el juego como quedó al final del Lab 11: la tarjeta, las pistas, el historial y el botón para jugar de nuevo.</p>
   <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. Después pasas las mejoras a tu propio juego.</p>
@@ -91,7 +91,7 @@
 </section>
 
 <section class="stop" id="paso-2" data-n="2" data-block="Punto de partida" data-title="Recorre el código">
-  <p class="where">Paso 2 de 12 <span>Punto de partida</span></p>
+  <p class="where">Paso 2 de 11 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Recorre el código</h1>
   <p class="lead">Antes de pedirle cambios a la IA, ubica las cuatro funciones de <code>script.js</code>. Son las que vas a explicar en tu presentación.</p>
 
@@ -113,7 +113,7 @@
 
 <!-- ============ BLOQUE 2 ============ -->
 <section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="El flujo">
-  <p class="where">Paso 3 de 12 <span>Cómo trabajar con IA</span></p>
+  <p class="where">Paso 3 de 11 <span>Cómo trabajar con IA</span></p>
   <h1 tabindex="-1">El flujo</h1>
   <p class="lead">La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites los mismos ocho pasos.</p>
 
@@ -136,73 +136,23 @@ git commit -m "punto de partida del taller"</pre>
   </div>
   <p>Si la terminal dice que la carpeta no es un repositorio, corre antes <code>git init</code>.</p>
 
+  <h2>Abre tu primer chat</h2>
+  <p>Cada vez que abras un chat, la IA empieza sin saber nada de tu juego. Preséntaselo con <a href="#empezar-chat">Empezar un chat</a>, que tienes siempre arriba, y después vuelve aquí.</p>
+
   <h2>Revisa</h2>
   <ul class="check">
     <li>Hiciste el commit sin errores en la terminal.</li>
+    <li>Abriste tu primer chat con «Empezar un chat» y la IA resumió qué hace tu juego, sin cambiar nada.</li>
   </ul>
 
   <p class="tip"><strong>Consejo</strong> La IA a veces usa nombres que tu código no tiene, por ejemplo un <code>id</code> que no existe en tu HTML. Cuando algo no responda, revisa primero eso.</p>
 </section>
 
-<section class="stop" id="paso-4" data-n="4" data-block="Cómo trabajar con IA" data-title="Dale contexto a la IA">
-  <p class="where">Paso 4 de 12 <span>Cómo trabajar con IA</span></p>
-  <h1 tabindex="-1">Dale contexto a la IA</h1>
-  <p class="lead">Abre un chat nuevo en tu asistente y pega este prompt con tus tres archivos. Las reglas que pone valen para toda la conversación.</p>
-
-  <div class="adapt" data-adapt="contexto">
-  <div class="maker">
-    <p class="maker-title">Arma tu prompt</p>
-    <div class="field">
-      <p class="field-name" id="inf-l">Tus archivos, juntos</p>
-      <label class="pick"><input type="file" multiple accept=".html,.css,.js" data-files="index.html styles.css script.js estilos.js?" aria-describedby="inf-l"><span>Elegir archivos</span></label>
-      <ul class="files" aria-live="polite"></ul>
-    </div>
-  </div>
-  <div class="prompt">
-<pre>Actúa como mi tutor de programación. Soy estudiante principiante de un curso de desarrollo web y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript.
-
-Lo que ya sé: variables con let y const, if / else, funciones con parámetros y return, getElementById, textContent, style y addEventListener.
-
-Reglas para todas tus respuestas:
-1. Trabaja solo sobre mi código. No cambies los nombres de mis variables, funciones ni id.
-2. No reescribas mis archivos completos. Dame solo el código nuevo o el que cambia.
-3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto: después de qué línea va o qué línea reemplaza.
-4. Usa JavaScript sencillo. Si necesitas algo que no está en mi lista, úsalo y explícalo en una o dos líneas.
-5. No uses librerías ni archivos nuevos, salvo que yo lo pida.
-6. Al final, dime cómo probar que funcionó, en pasos cortos.
-7. Responde en español.
-
-Este es mi código actual. Por ahora no cambies nada: solo confirma que lo leíste y dime en 3 líneas qué hace el juego.
-
-index.html:
-{index.html}
-
-styles.css:
-{styles.css}
-
-script.js:
-{script.js}
-
-estilos.js:
-{estilos.js?}</pre>
-  </div>
-  </div>
-  <p>Tus archivos se leen en tu navegador y no se envían a ningún lado. Si los cambias, vuelve a elegirlos. También puedes pegarlos a mano donde están los corchetes.</p>
-
-  <h2>Revisa</h2>
-  <ul class="check">
-    <li>La IA resumió qué hace tu juego y no cambió nada.</li>
-    <li>Nombró tus funciones tal como están en tu código.</li>
-  </ul>
-
-  <p class="tip"><strong>Consejo</strong> Si el chat se corta por el límite gratuito, abre otro asistente y pega este mismo prompt con tus archivos como estén en ese momento.</p>
-</section>
-
 <!-- ============ BLOQUE 3 ============ -->
-<section class="stop" id="paso-5" data-n="5" data-block="Tu temática" data-title="Elige tu temática">
-  <p class="where">Paso 5 de 12 <span>Tu temática</span></p>
+<section class="stop" id="paso-4" data-n="4" data-block="Tu temática" data-title="Elige tu temática">
+  <p class="where">Paso 4 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Elige tu temática</h1>
-  <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y sigue con el paso 6. Si no, pide propuestas.</p>
+  <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y sigue con el paso 5. Si no, pide propuestas.</p>
 
   <div class="modes" role="group" aria-label="Cómo quieres pedir propuestas">
     <button type="button" class="mode" data-mode="rapido" aria-pressed="true">Rápido</button>
@@ -307,10 +257,10 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
   <p class="tip"><strong>Consejo</strong> Quédate con la que más te guste a ti, porque la vas a presentar frente al grupo.</p>
 </section>
 
-<section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia el aspecto">
-  <p class="where">Paso 6 de 12 <span>Tu temática</span></p>
+<section class="stop" id="paso-5" data-n="5" data-block="Tu temática" data-title="Cambia el aspecto">
+  <p class="where">Paso 5 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia el aspecto</h1>
-  <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en el paso siguiente.</p>
+  <p class="lead">Pide primero solo el aspecto: colores, fuente y cómo se acomoda todo en la pantalla. Los textos van en el paso siguiente.</p>
   <p>Aquí tu juego pasa a tener dos archivos de JavaScript: <code>estilos.js</code> guarda los colores y <code>script.js</code> las funciones. El orden en <code>index.html</code> importa: <code>estilos.js</code> va primero, porque <code>script.js</code> usa sus colores apenas carga.</p>
 
   <div class="adapt" data-adapt="aspecto">
@@ -320,6 +270,37 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
       <label class="field-name" for="tema">La temática que elegiste <small>cópiala del chat, desde el nombre hasta el mensaje de ejemplo</small></label>
       <textarea id="tema" name="tema" rows="5" data-req="pega o escribe tu temática"></textarea>
     </div>
+    <fieldset class="field">
+      <legend>Distribución <small>cómo se acomoda el juego en la pantalla</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="distribucion" value="tarjeta grande, que ocupe buena parte de la pantalla"><b>Tarjeta grande</b> <span>ocupa buena parte de la pantalla</span></label>
+        <label class="opt"><input type="radio" name="distribucion" value="pantalla completa, sin que se note una tarjeta: el juego llena la página"><b>Pantalla completa</b> <span>sin tarjeta, el juego llena la página</span></label>
+        <label class="opt"><input type="radio" name="distribucion" value="el juego a un lado de la pantalla y el resto libre para un fondo con mi temática"><b>A un lado</b> <span>el juego a un costado y el fondo libre</span></label>
+        <label class="opt"><input type="radio" name="distribucion" value="la que mejor vaya con mi temática, elígela tú" checked><b>Que elija la IA</b></label>
+      </div>
+      <label class="field-name other" for="otradist">Otra <small>si escribes aquí, se usa tu idea</small></label>
+      <input type="text" id="otradist" name="otradist" placeholder="como una carta de tarot, alta y angosta" autocomplete="off">
+    </fieldset>
+    <fieldset class="field">
+      <legend>Protagonista <small>lo que se ve mucho más grande</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="protagonista" value="el título"><b>El título</b></label>
+        <label class="opt"><input type="radio" name="protagonista" value="el campo donde escribo el número"><b>El campo del número</b></label>
+        <label class="opt"><input type="radio" name="protagonista" value="el mensaje con la pista"><b>El mensaje con la pista</b></label>
+        <label class="opt"><input type="radio" name="protagonista" value="el que mejor vaya con mi temática, elígelo tú" checked><b>Que elija la IA</b></label>
+      </div>
+      <label class="field-name other" for="otraprota">Otro <small>si escribes aquí, se usa tu idea</small></label>
+      <input type="text" id="otraprota" name="otraprota" placeholder="el contador de intentos" autocomplete="off">
+    </fieldset>
+    <details class="more">
+      <summary>¿Quieres ver más propuestas?</summary>
+      <p>Pídele ideas a la IA y escribe la que elijas en «Otra».</p>
+      <div class="prompt">
+<pre>Elijo esta temática: {tema}
+
+Propónme 5 formas distintas entre sí de acomodar mi juego en la pantalla, según esa temática. Para cada una dame: nombre, dónde va cada parte y qué elemento se ve mucho más grande, en una o dos líneas. Todas deben poder hacerse solo con styles.css, sin tocar index.html. Responde corto y numerado, sin recomendación. Todavía no escribas código.</pre>
+      </div>
+    </details>
     <div class="field">
       <label class="field-name" for="ajuste">¿Quieres cambiar algo? <small>opcional</small></label>
       <input type="text" id="ajuste" name="ajuste" placeholder="el rojo más oscuro" autocomplete="off">
@@ -328,15 +309,17 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
   <div class="prompt">
 <pre>Elijo esta temática: {tema}
 
-Usa los colores y la fuente de la temática que elegí.
+Usa los colores y la fuente de la temática que elegí. La fuente también va en button e input, que no la heredan solos.
 Cambia esto de la propuesta: {ajuste}.
+Distribución: {distribucion}.
+Lo que se ve mucho más grande: {protagonista}.
 
-Cambia solo el aspecto. No cambies textos, tamaños, estructura ni la lógica del juego. Cuida que todo se lea bien sobre su fondo: si un color de la temática es oscuro sobre fondo oscuro (o claro sobre claro), usa para los textos una versión que contraste.
+Cambia solo el aspecto: colores, fuente, tamaños, espacios, bordes y posición. Debe notarse a primera vista que ya no es la misma tarjeta pequeña del centro. La distribución hazla solo desde styles.css: no cambies los textos, las etiquetas ni los id de index.html, ni la lógica del juego. Que se vea bien también en el celular y que nada se corte si después agrego más elementos a la tarjeta. Cuida que todo se lea bien sobre su fondo: si un color de la temática es oscuro sobre fondo oscuro (o claro sobre claro), usa para los textos una versión que contraste.
 
 Dame, en este orden:
-1. styles.css: esta vez el archivo completo, con todas mis reglas, sin quitar ninguna. Lo voy a reemplazar entero.
+1. styles.css: esta vez el archivo completo, con todas mis reglas, sin quitar ninguna; puedes cambiar sus valores y agregar otras. Lo voy a reemplazar entero.
 2. index.html: la línea &lt;link&gt; de la fuente de Google Fonts y dónde pegarla.
-3. Un archivo nuevo, estilos.js, con los colores que hoy están escritos en script.js (mensajes, borde y sombra de la tarjeta), cada uno en una const con un nombre claro. Dámelo completo.
+3. Un archivo nuevo, estilos.js, con los colores que hoy están escritos en script.js (mensajes, borde y sombra de la tarjeta), cada uno en una const con un nombre claro. El borde y la sombra normales deben ser iguales a los de styles.css. Dámelo completo.
 4. index.html: la línea &lt;script&gt; para cargar estilos.js antes de script.js. Explícame en dos líneas por qué importa el orden.
 5. script.js: esta vez el archivo completo, cambiando solo los colores escritos por esas constantes. No cambies textos, comentarios, nombres ni lógica.</pre>
   </div>
@@ -344,7 +327,9 @@ Dame, en este orden:
 
   <h2>Revisa</h2>
   <ul class="check">
-    <li>El fondo, los colores y la fuente cambiaron.</li>
+    <li>El fondo, los colores y la fuente cambiaron, también en los botones y en el campo del número.</li>
+    <li>La distribución se nota: ya no es la misma tarjeta pequeña del centro.</li>
+    <li>Achicaste la ventana del navegador y nada se corta ni se sale.</li>
     <li>Todos los textos se leen bien sobre su fondo.</li>
     <li>La primera regla de <code>styles.css</code> empieza con <code>*</code>.</li>
     <li>En <code>index.html</code>, <code>estilos.js</code> está antes de <code>script.js</code>.</li>
@@ -358,8 +343,8 @@ Dame, en este orden:
   <p class="tip"><strong>Consejo</strong> Si un color no te convence, pide el cambio con precisión: «cambia el color del botón a un verde más oscuro».</p>
 </section>
 
-<section class="stop" id="paso-7" data-n="7" data-block="Tu temática" data-title="Cambia los textos y mensajes">
-  <p class="where">Paso 7 de 12 <span>Tu temática</span></p>
+<section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia los textos y mensajes">
+  <p class="where">Paso 6 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia los textos y mensajes</h1>
   <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
 
@@ -401,8 +386,8 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
 </section>
 
 <!-- ============ MEMORIA ============ -->
-<section class="stop" id="paso-contexto" data-n="8" data-block="Memoria del proyecto" data-title="Guarda tu contexto">
-  <p class="where">Paso 8 de 12 <span>Memoria del proyecto</span></p>
+<section class="stop" id="paso-contexto" data-n="7" data-block="Memoria del proyecto" data-title="Guarda tu contexto">
+  <p class="where">Paso 7 de 11 <span>Memoria del proyecto</span></p>
   <h1 tabindex="-1">Guarda tu contexto</h1>
   <p class="lead">La IA olvida cuando el chat se llena o abres otro. Un archivo de contexto guarda lo que decidiste, y lo controlas tú.</p>
   <p>El código dice cómo está tu juego y cambia todo el tiempo. Este archivo guarda lo estable: qué elegiste y con qué reglas quieres trabajar.</p>
@@ -427,7 +412,7 @@ No pongas listas de funciones, constantes ni pendientes: eso se ve en mi código
 <pre>git add .
 git commit -m "contexto del proyecto"</pre>
   </div>
-  <p>Ahora abre un chat nuevo y preséntale tu proyecto con <a href="#chat-lleno">el prompt para continuar en otro chat</a>. Después vuelve aquí.</p>
+  <p>Ahora abre un chat nuevo y preséntale tu proyecto con <a href="#empezar-chat">Empezar un chat</a>. Esta vez elige también <code>contexto.md</code>. Después vuelve aquí.</p>
 
   <h2>Revisa</h2>
   <ul class="check">
@@ -439,8 +424,8 @@ git commit -m "contexto del proyecto"</pre>
 </section>
 
 <!-- ============ BLOQUE 4 ============ -->
-<section class="stop" id="paso-8" data-n="9" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
-  <p class="where">Paso 9 de 12 <span>Acceso y puntajes</span></p>
+<section class="stop" id="paso-8" data-n="8" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
+  <p class="where">Paso 8 de 11 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
 
@@ -496,8 +481,8 @@ Reglas fijas:
   <p class="tip"><strong>Consejo</strong> La IA te dará HTML, CSS y JavaScript. Pega cada bloque en su archivo, en el orden que indique.</p>
 </section>
 
-<section class="stop" id="paso-9" data-n="10" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
-  <p class="where">Paso 10 de 12 <span>Acceso y puntajes</span></p>
+<section class="stop" id="paso-9" data-n="9" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
+  <p class="where">Paso 9 de 11 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Agrega la tabla de puntajes</h1>
   <p class="lead">Al ganar, tu nombre y tus intentos entran a una tabla con los cinco mejores puntajes.</p>
   <p>Esta mejora usa tres cosas que no vimos en clase. La IA te explicará cada una, y conviene que leas esa explicación porque te la pueden preguntar en la presentación.</p>
@@ -523,7 +508,7 @@ Reglas fijas:
 <pre>De los textos, elijo: {eleccion9}
 
 Ahora hazme un cuestionario sobre cómo se verá la tabla y espera mis respuestas. Todas las preguntas en un solo mensaje, con opciones con letra explicadas en una línea:
-1. Dónde se ve: debajo del juego, en un modal o en un drawer.
+1. Dónde se ve: debajo del juego, en un modal, en un drawer o en una ventana nueva (otro archivo, ranking.html).
 2. Cuándo aparece: sola al ganar, con un botón «Ver ranking» o siempre visible.
 3. Cómo se destaca el primer puesto (propón 3 según mi temática).
 Todavía no escribas código.</pre>
@@ -543,6 +528,7 @@ Reglas fijas:
 - Mantén el estilo de mi temática.
 - index.html: dámelo completo, para reemplazarlo entero, sin quitar nada.
 - styles.css y script.js: solo lo nuevo o lo que cambia, y dime dónde va cada bloque.
+- Si elegí ventana nueva, dame ranking.html completo, con el mismo styles.css y leyendo los puntajes de localStorage.
 - Usa los nombres de constantes que ya existen en estilos.js.</pre>
   </div>
 
@@ -560,8 +546,8 @@ Reglas fijas:
 </section>
 
 <!-- ============ BLOQUE 5 ============ -->
-<section class="stop" id="paso-10" data-n="11" data-block="Tu mejora" data-title="Tu propia mejora">
-  <p class="where">Paso 11 de 12 <span>Tu mejora</span></p>
+<section class="stop" id="paso-10" data-n="10" data-block="Tu mejora" data-title="Tu propia mejora">
+  <p class="where">Paso 10 de 11 <span>Tu mejora</span></p>
   <h1 tabindex="-1">Tu propia mejora</h1>
   <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
 
@@ -601,8 +587,8 @@ Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de m
 </section>
 
 <!-- ============ CIERRE ============ -->
-<section class="stop" id="paso-11" data-n="12" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
-  <p class="where">Paso 12 de 12 <span>Cierre</span></p>
+<section class="stop" id="paso-11" data-n="11" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
+  <p class="where">Paso 11 de 11 <span>Cierre</span></p>
   <h1 tabindex="-1">Sube tu juego y prepara tu presentación</h1>
   <p class="lead">Sube todo a GitHub y ensaya tus tres minutos.</p>
 
@@ -682,42 +668,45 @@ Dime cuál es la causa y dame solo la corrección.</pre>
   <p>Este comando borra todo lo que cambiaste desde tu último commit. Por eso haces commit después de cada mejora que funciona.</p>
 </section>
 
-<section class="stop" id="chat-lleno" data-aid data-block="Siempre a mano" data-title="Continuar en otro chat" data-short="Chat">
+<section class="stop" id="empezar-chat" data-aid data-block="Siempre a mano" data-title="Empezar un chat" data-short="Chat">
   <p class="where">Siempre a mano</p>
-  <h1 tabindex="-1">Continuar en otro chat</h1>
-  <p class="lead">Úsalo si el asistente avisa que el chat está lleno, si llegaste al límite o antes de empezar un bloque nuevo. Haz commit primero.</p>
+  <h1 tabindex="-1">Empezar un chat</h1>
+  <p class="lead">Úsalo cada vez que abras un chat: el primero, cuando el anterior se llene o cuando cambies de asistente. Las reglas que pone valen para toda la conversación.</p>
 
-  <div class="adapt" data-adapt="seguir">
+  <div class="adapt" data-adapt="chat">
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
     <div class="field">
-      <p class="field-name">Tus archivos, como están ahora</p>
-      <label class="pick"><input type="file" multiple accept=".html,.css,.js,.md" data-files="index.html styles.css script.js estilos.js? contexto.md?"><span>Elegir archivos</span></label>
+      <p class="field-name" id="inf-l">Tus archivos, como están ahora <small>elígelos juntos</small></p>
+      <label class="pick"><input type="file" multiple accept=".html,.css,.js,.md" data-files="index.html styles.css script.js estilos.js? contexto.md?" aria-describedby="inf-l"><span>Elegir archivos</span></label>
       <ul class="files" aria-live="polite"></ul>
     </div>
     <div class="field">
-      <label class="field-name" for="mitema">Tu temática <small>solo si todavía no tienes contexto.md</small></label>
+      <label class="field-name" for="mitema">Tu temática <small>solo si ya la elegiste y todavía no tienes contexto.md</small></label>
       <input type="text" id="mitema" name="mitema" autocomplete="off">
     </div>
     <div class="field">
-      <label class="field-name" for="estaba">¿En qué estabas? <small>opcional</small></label>
+      <label class="field-name" for="estaba">¿En qué estabas? <small>opcional, si vienes de otro chat</small></label>
       <input type="text" id="estaba" name="estaba" placeholder="la tabla de puntajes" autocomplete="off">
     </div>
   </div>
   <div class="prompt">
-<pre>Actúa como mi tutor de programación. Soy estudiante principiante y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript. Venimos de otro chat.
+<pre>Actúa como mi tutor de programación. Soy estudiante principiante de un curso de desarrollo web y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript.
+
+Lo que ya sé: variables con let y const, if / else, funciones con parámetros y return, getElementById, textContent, style y addEventListener.
 
 Reglas para todas tus respuestas:
 1. Trabaja solo sobre mi código. No cambies los nombres de mis variables, funciones ni id.
-2. No reescribas mis archivos completos, salvo que te lo pida.
-3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto.
-4. Usa JavaScript sencillo y explica lo que sea nuevo.
+2. No reescribas mis archivos completos, salvo que te lo pida. Dame solo el código nuevo o el que cambia.
+3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto: después de qué línea va o qué línea reemplaza.
+4. Usa JavaScript sencillo. Si necesitas algo que no está en mi lista, úsalo y explícalo en una o dos líneas.
 5. No uses librerías ni archivos nuevos, salvo que yo lo pida.
-6. Responde en español.
+6. Al final, dime cómo probar que funcionó, en pasos cortos.
+7. Responde en español.
 
 Mi temática es: {mitema}.
 Estaba trabajando en: {estaba}.
-Por ahora no cambies nada: confirma en 3 líneas la temática y qué hace el juego.
+Este es mi proyecto actual. Por ahora no cambies nada: solo confirma que lo leíste y dime en 3 líneas qué hace el juego y cuál es su temática, si ya tiene una.
 
 contexto.md:
 {contexto.md?}
@@ -735,6 +724,15 @@ estilos.js:
 {estilos.js?}</pre>
   </div>
   </div>
+  <p>Tus archivos se leen en tu navegador y no se envían a ningún lado. Si los cambias, vuelve a elegirlos. También puedes pegarlos a mano donde están los corchetes.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>La IA resumió qué hace tu juego y no cambió nada.</li>
+    <li>Nombró tus funciones tal como están en tu código.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Si vienes de un chat que se llenó, haz commit antes de seguir en el nuevo.</p>
 </section>
 
 <section class="stop" id="entender" data-aid data-block="Siempre a mano" data-title="Para entender tu código" data-short="Entender">

@@ -126,6 +126,8 @@
           } else {
             t = value(scope, key);
             if (key === 'funcion') t = value(scope, 'otra') || t;
+            if (key === 'distribucion') t = value(scope, 'otradist') || t;
+            if (key === 'protagonista') t = value(scope, 'otraprota') || t;
             if (key === 'caracteristicas') t = [t, value(scope, 'propia')].filter(Boolean).join(' y ');
             if (key === 'error' && value(scope, 'sinerror')) t = 'no hay error';
             var el = scope.querySelector('[name="' + key + '"]');
@@ -236,7 +238,7 @@
     paint();
   });
 
-  // Paso 5: Rápido / Con tus gustos
+  // Paso 4: Rápido / Con tus gustos
   function setMode(m) {
     document.querySelectorAll('.mode').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
     document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== m; });

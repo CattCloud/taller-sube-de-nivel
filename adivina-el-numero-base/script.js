@@ -102,9 +102,9 @@ function reiniciarJuego() {
 btnAdivinar.addEventListener('click', verificarIntento);
 btnReiniciar.addEventListener('click', reiniciarJuego);
 
-// --- Enter también funciona ---
+// --- Enter también funciona (menos cuando ya ganaste) ---
 inputIntento.addEventListener('keypress', function(evento) {
-  if (evento.key === 'Enter') {
+  if (evento.key === 'Enter' && !btnAdivinar.disabled) {
     verificarIntento();
   }
 });

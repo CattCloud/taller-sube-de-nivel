@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sube de nivel tu juego · Guía del taller</title>
+<meta name="description" content="Guía paso a paso para mejorar con IA tu juego «Adivina el Número»: temática propia, acceso con nombre, tabla de puntajes y una mejora tuya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="guia.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="sign">
+  <span class="sign-dot" id="signDot" aria-hidden="true"></span>
+  <a class="sign-title" href="#inicio">Sube de nivel tu juego</a>
+  <span class="sign-where" id="signWhere"></span>
+  <a class="sign-help" href="#si-falla">¿Algo falló?</a>
+</header>
+
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Estaciones de la guía"></nav>
+
+<main id="main">
+
+<!-- ============ INICIO ============ -->
+<section class="stop" id="inicio" data-title="Inicio" data-short="Inicio">
+  <p class="where">Guía del taller</p>
+  <h1 tabindex="-1">Sube de nivel tu juego</h1>
+  <p class="lead">Vas a mejorar tu juego «Adivina el Número» con ayuda de la IA. Tú decides qué cambia. La IA escribe el código y tú lo pegas, lo pruebas y lo entiendes.</p>
+
+  <h2>Qué te llevas</h2>
+  <ul>
+    <li>Tu juego con una temática propia.</li>
+    <li>Un ingreso con el nombre del jugador y una tabla de puntajes.</li>
+    <li>Una mejora elegida por ti.</li>
+    <li>Una forma ordenada de trabajar con IA, que te sirve en cualquier proyecto.</li>
+  </ul>
+
+  <h2>Cómo usar la guía</h2>
+  <p>Son 11 estaciones. Cada una trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada estación usa lo que dejó la anterior.</p>
+  <p>La guía recuerda dónde te quedaste. Si cambias de ventana o cierras la pestaña, al volver se abre en tu estación.</p>
+</section>
+
+<!-- ============ ANTES DE EMPEZAR ============ -->
+<section class="stop" id="antes" data-title="Antes de empezar" data-short="Antes">
+  <p class="where">Trabajo previo</p>
+  <h1 tabindex="-1">Antes de empezar</h1>
+  <p class="lead">Ten esto abierto y funcionando antes de la estación 1.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>VS Code con la extensión Live Server.</li>
+    <li>Google Chrome.</li>
+    <li>La carpeta de tu juego abierta en VS Code. Si no lo terminaste, en la estación 1 descargas el proyecto base.</li>
+    <li>Sesión iniciada en un asistente de IA gratuito: <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> o <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Con un asistente basta, pero inicia sesión en un segundo. Si el primero llega a su límite gratuito, sigues en el otro.</p>
+</section>
+
+<!-- ============ BLOQUE 1 ============ -->
+<section class="stop" id="paso-1" data-n="1" data-block="Punto de partida" data-title="Ten tu juego listo">
+  <p class="where">Estación 1 de 11 <span>Punto de partida</span></p>
+  <h1 tabindex="-1">Ten tu juego listo</h1>
+  <p class="lead">Necesitas el juego como quedó al final del Lab 11: la tarjeta, las pistas, el historial y el botón para jugar de nuevo.</p>
+  <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. Después pasas las mejoras a tu propio juego.</p>
+
+  <p class="actions">
+    <a class="btn" href="base.zip" download>Descargar el proyecto base</a>
+    <a class="link" href="base/" target="_blank" rel="noopener">Ver el juego base funcionando</a>
+  </p>
+
+  <h2>Si descargaste el proyecto base</h2>
+  <ol>
+    <li>Descomprime el ZIP.</li>
+    <li>En VS Code, abre la carpeta <code>base</code> con <em>Archivo &gt; Abrir carpeta</em>.</li>
+    <li>Haz clic derecho en <code>index.html</code> y elige <em>Open with Live Server</em>.</li>
+  </ol>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>El juego se abre en Chrome.</li>
+    <li>Al escribir un número aparece una pista con color.</li>
+    <li>Al ganar, la tarjeta brilla en verde y aparece «Jugar de nuevo».</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> No abras los archivos desde dentro del ZIP. Si no lo descomprimes, Live Server no aparece.</p>
+</section>
+
+<section class="stop" id="paso-2" data-n="2" data-block="Punto de partida" data-title="Recorre el código">
+  <p class="where">Estación 2 de 11 <span>Punto de partida</span></p>
+  <h1 tabindex="-1">Recorre el código</h1>
+  <p class="lead">Antes de pedirle cambios a la IA, ubica las cuatro funciones de <code>script.js</code>. Son las que vas a explicar en tu presentación.</p>
+
+  <dl class="defs">
+    <div><dt><code>mostrarMensaje(texto, color)</code></dt><dd>Escribe un mensaje en la página con el color que le pases.</dd></div>
+    <div><dt><code>obtenerPista(intento, secreto)</code></dt><dd>Devuelve qué tan cerca estuviste: muy cerca, caliente, tibio o frío.</dd></div>
+    <div><dt><code>verificarIntento()</code></dt><dd>Valida el número, cuenta el intento, lo suma al historial y decide si ganaste.</dd></div>
+    <div><dt><code>reiniciarJuego()</code></dt><dd>Genera otro número secreto y deja todo como al inicio.</dd></div>
+  </dl>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Encontraste las cuatro funciones en <code>script.js</code>.</li>
+    <li>Sabes cuál se ejecuta al hacer clic en «Adivinar» y qué línea la conecta con el botón.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Abre la consola con F12. Ahí sale el número secreto, y te ahorra adivinar mientras pruebas.</p>
+</section>
+
+<!-- ============ BLOQUE 2 ============ -->
+<section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="El flujo">
+  <p class="where">Estación 3 de 11 <span>Cómo trabajar con IA</span></p>
+  <h1 tabindex="-1">El flujo</h1>
+  <p class="lead">La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites los mismos ocho pasos.</p>
+
+  <ol class="flow">
+    <li><strong>Guarda.</strong> Haz un commit antes de pedir nada. Si algo se rompe, vuelves ahí.</li>
+    <li><strong>Da contexto.</strong> La IA solo conoce el código que le pegas.</li>
+    <li><strong>Pide un solo cambio.</strong></li>
+    <li><strong>Pega</strong> el código en el archivo y el lugar que la IA indique.</li>
+    <li><strong>Prueba</strong> con Live Server y la consola abierta.</li>
+    <li><strong>Si falla,</strong> pásale el error. Si en dos intentos no se arregla, vuelve a tu commit.</li>
+    <li><strong>Entiende.</strong> Pide que te explique lo que no conozcas.</li>
+    <li><strong>Guarda</strong> la mejora con otro commit.</li>
+  </ol>
+
+  <h2>Haz tu primer commit del taller</h2>
+  <p>En la terminal de VS Code, dentro de la carpeta de tu juego:</p>
+  <div class="prompt" data-kind="Terminal">
+<pre>git add .
+git commit -m "punto de partida del taller"</pre>
+  </div>
+  <p>Si la terminal dice que la carpeta no es un repositorio, corre antes <code>git init</code>.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Hiciste el commit sin errores en la terminal.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> La IA a veces usa nombres que tu código no tiene, por ejemplo un <code>id</code> que no existe en tu HTML. Cuando algo no responda, revisa primero eso.</p>
+</section>
+
+<section class="stop" id="paso-4" data-n="4" data-block="Cómo trabajar con IA" data-title="Dale contexto a la IA">
+  <p class="where">Estación 4 de 11 <span>Cómo trabajar con IA</span></p>
+  <h1 tabindex="-1">Dale contexto a la IA</h1>
+  <p class="lead">Abre un chat nuevo en tu asistente y pega este prompt con tus tres archivos. Las reglas que pone valen para toda la conversación.</p>
+
+  <div class="prompt">
+<pre>Actúa como mi tutor de programación. Soy estudiante principiante de un curso de desarrollo web y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript.
+
+Lo que ya sé: variables con let y const, if / else, funciones con parámetros y return, getElementById, textContent, style y addEventListener.
+
+Reglas para todas tus respuestas:
+1. Trabaja solo sobre mi código. No cambies los nombres de mis variables, funciones ni id.
+2. No reescribas mis archivos completos. Dame solo el código nuevo o el que cambia.
+3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto: después de qué línea va o qué línea reemplaza.
+4. Usa JavaScript sencillo. Si necesitas algo que no está en mi lista, úsalo y explícalo en una o dos líneas.
+5. No uses librerías ni archivos nuevos, salvo que yo lo pida.
+6. Al final, dime cómo probar que funcionó, en pasos cortos.
+7. Responde en español.
+
+Este es mi código actual. Por ahora no cambies nada: solo confirma que lo leíste y dime en 3 líneas qué hace el juego.
+
+index.html:
+[pega aquí tu index.html]
+
+styles.css:
+[pega aquí tu styles.css]
+
+script.js:
+[pega aquí tu script.js]</pre>
+  </div>
+  <p>Reemplaza cada línea entre corchetes por el archivo completo. En VS Code lo copias con <kbd>Ctrl</kbd> + <kbd>A</kbd> y luego <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>La IA resumió qué hace tu juego y no cambió nada.</li>
+    <li>Nombró tus funciones tal como están en tu código.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Si el chat se corta por el límite gratuito, abre otro asistente y pega este mismo prompt con tus archivos como estén en ese momento.</p>
+</section>
+
+<!-- ============ BLOQUE 3 ============ -->
+<section class="stop" id="paso-5" data-n="5" data-block="Tu temática" data-title="Elige tu temática">
+  <p class="where">Estación 5 de 11 <span>Tu temática</span></p>
+  <h1 tabindex="-1">Elige tu temática</h1>
+  <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y pasa a la estación 6. Si no, pide propuestas.</p>
+
+  <div class="prompt">
+<pre>Quiero darle a mi juego una temática propia. Propónme 5 temáticas que tengan relación con adivinar un número (por ejemplo: magia, año de la suerte chino, oráculo). Para cada una dame, en una línea: el nombre, la idea y cómo hablarían los mensajes del juego. Todavía no escribas código.</pre>
+  </div>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Elegiste una temática y puedes decirla en una frase.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Quédate con la que más te guste a ti, porque la vas a presentar frente al grupo.</p>
+</section>
+
+<section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia el aspecto">
+  <p class="where">Estación 6 de 11 <span>Tu temática</span></p>
+  <h1 tabindex="-1">Cambia el aspecto</h1>
+  <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en la estación siguiente.</p>
+
+  <div class="prompt">
+<pre>Elijo esta temática: [escribe tu temática].
+
+Primero solo el aspecto. Dame los cambios de styles.css:
+- fondo de la página,
+- colores de la tarjeta, el título, el botón y el input,
+- una fuente de Google Fonts que combine. Dame también su línea &lt;link&gt; y dónde pegarla en index.html.
+
+Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estructura: solo colores, fondo y fuente. Dame cada regla de CSS completa, para reemplazarla entera, y dime cuál reemplaza.</pre>
+  </div>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>El fondo, los colores y la fuente cambiaron.</li>
+    <li>Todos los textos se leen bien sobre su fondo.</li>
+    <li>El juego funciona igual que antes.</li>
+    <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: aspecto"</code>.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Si un color no te convence, pide el cambio con precisión: «cambia el color del botón a un verde más oscuro».</p>
+</section>
+
+<section class="stop" id="paso-7" data-n="7" data-block="Tu temática" data-title="Cambia los textos y mensajes">
+  <p class="where">Estación 7 de 11 <span>Tu temática</span></p>
+  <h1 tabindex="-1">Cambia los textos y mensajes</h1>
+  <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
+
+  <div class="prompt">
+<pre>Ahora los textos, con la misma temática:
+1. En index.html: el título, el subtítulo, el placeholder del input y el texto de los dos botones.
+2. En script.js: los textos y colores que le paso a mostrarMensaje(), los textos que devuelve obtenerPista(), y los colores de la tarjeta al ganar y al reiniciar, para que combinen con el nuevo diseño.
+
+No cambies la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
+  </div>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>El título, el subtítulo y los botones usan tu temática.</li>
+    <li>Las pistas y los mensajes cambiaron.</li>
+    <li>Al ganar y al reiniciar, los colores de la tarjeta combinan con tu diseño.</li>
+    <li>Hiciste commit: <code>git commit -m "tema: textos y mensajes"</code>.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Juega una ronda completa. Hay mensajes que solo aparecen al ganar o al escribir un dato inválido.</p>
+</section>
+
+<!-- ============ BLOQUE 4 ============ -->
+<section class="stop" id="paso-8" data-n="8" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
+  <p class="where">Estación 8 de 11 <span>Acceso y puntajes</span></p>
+  <h1 tabindex="-1">Pide el nombre del jugador</h1>
+  <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
+
+  <div class="prompt">
+<pre>Quiero que el juego pida el nombre del jugador antes de empezar:
+- Al abrir la página se ve solo una pantalla de bienvenida, con un input para el nombre y un botón «Entrar».
+- Si el nombre está vacío, muestra un aviso y no deja entrar.
+- Al entrar se oculta la bienvenida, aparece el juego y arriba dice «Jugador: [nombre]».
+- Guarda el nombre en una variable, porque lo usaré después.
+
+Mantén el estilo de mi temática.</pre>
+  </div>
+  <p>En este prompt deja <code>[nombre]</code> tal como está. Ahí la IA pondrá el nombre de quien juegue.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Al abrir la página solo se ve la bienvenida.</li>
+    <li>Con el nombre vacío no deja entrar.</li>
+    <li>Al entrar aparece «Jugador:» con tu nombre.</li>
+    <li>El juego funciona igual que antes.</li>
+    <li>Hiciste commit: <code>git commit -m "acceso con nombre"</code>.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> La IA te dará HTML, CSS y JavaScript. Pega cada bloque en su archivo, en el orden que indique.</p>
+</section>
+
+<section class="stop" id="paso-9" data-n="9" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
+  <p class="where">Estación 9 de 11 <span>Acceso y puntajes</span></p>
+  <h1 tabindex="-1">Agrega la tabla de puntajes</h1>
+  <p class="lead">Al ganar, tu nombre y tus intentos entran a una tabla con los cinco mejores puntajes.</p>
+  <p>Esta mejora usa tres cosas que no vimos en clase. La IA te explicará cada una, y conviene que leas esa explicación porque te la pueden preguntar en la presentación.</p>
+  <dl class="defs">
+    <div><dt><code>localStorage</code></dt><dd>Guarda datos en tu navegador, así no se pierden al recargar la página.</dd></div>
+    <div><dt>Lista de objetos</dt><dd>Guarda cada partida con dos datos juntos: el nombre y los intentos.</dd></div>
+    <div><dt>Recorrer la lista</dt><dd>Repite la misma instrucción con cada partida para dibujar las filas de la tabla.</dd></div>
+  </dl>
+
+  <div class="prompt">
+<pre>Ahora quiero una tabla de mejores puntajes:
+- Cuando el jugador gana, se guardan su nombre y su cantidad de intentos.
+- Debajo del juego se muestra una tabla con los 5 mejores puntajes, ordenados de menos a más intentos.
+- Los puntajes no se deben borrar al recargar la página: usa localStorage.
+- Agrega un botón «Cambiar jugador» que vuelva a la pantalla de bienvenida, para que juegue otra persona.
+
+Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos, recorrer una lista). Úsalas y explícame cada una en dos líneas, con un ejemplo tomado de mi propio código.</pre>
+  </div>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Al ganar, tu nombre aparece en la tabla con tus intentos.</li>
+    <li>La tabla está ordenada de menos a más intentos.</li>
+    <li>Recargas la página y los puntajes siguen ahí.</li>
+    <li>«Cambiar jugador» vuelve a la bienvenida.</li>
+    <li>Hiciste commit: <code>git commit -m "tabla de puntajes"</code>.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> La tabla se guarda en tu navegador, así que cada computadora tiene la suya. Para llenarla, juega con dos o tres nombres distintos.</p>
+</section>
+
+<!-- ============ BLOQUE 5 ============ -->
+<section class="stop" id="paso-10" data-n="10" data-block="Tu mejora" data-title="Tu propia mejora">
+  <p class="where">Estación 10 de 11 <span>Tu mejora</span></p>
+  <h1 tabindex="-1">Tu propia mejora</h1>
+  <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
+
+  <div class="prompt">
+<pre>Quiero agregar esta mejora a mi juego: [describe tu mejora en una o dos frases].
+
+Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de mi código tocarías. Espera a que te diga «sí».</pre>
+  </div>
+
+  <h2>Si no tienes una idea</h2>
+  <ul>
+    <li>Límite de intentos con vidas y un «Game Over».</li>
+    <li>Niveles de dificultad: del 1 al 50, del 1 al 100 y del 1 al 500.</li>
+    <li>Un sonido o una animación al ganar y al perder.</li>
+    <li>Historial con pastillas de color según si el intento fue alto o bajo.</li>
+  </ul>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>La IA explicó su plan antes de programar.</li>
+    <li>La mejora funciona y no rompió lo anterior.</li>
+    <li>Puedes decir qué función se agregó o cambió.</li>
+    <li>Hiciste commit con un mensaje que describa tu mejora.</li>
+  </ul>
+
+  <p class="tip"><strong>Consejo</strong> Elige una mejora pequeña que puedas explicar. En la presentación te van a preguntar cómo funciona.</p>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="stop" id="paso-11" data-n="11" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
+  <p class="where">Estación 11 de 11 <span>Cierre</span></p>
+  <h1 tabindex="-1">Sube tu juego y prepara tu presentación</h1>
+  <p class="lead">Sube todo a GitHub y ensaya tus tres minutos.</p>
+
+  <div class="prompt" data-kind="Terminal">
+<pre>git add .
+git commit -m "mejoras del taller"
+git push</pre>
+  </div>
+  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code> y <code>script.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>.</p>
+
+  <h2>Tu presentación</h2>
+  <ol>
+    <li><strong>Demo.</strong> Cuenta tu temática y juega una ronda: pistas, historial, victoria y la tabla de puntajes.</li>
+    <li><strong>Código.</strong> Muestra una función y explica qué recibe, qué hace y qué devuelve.</li>
+    <li><strong>Mejoras.</strong> Di qué agregaste en el taller y qué fue lo más difícil.</li>
+  </ol>
+  <p>Para preparar la parte del código, usa el prompt de <a href="#entender">Para entender tu código</a>.</p>
+
+  <h2>Revisa</h2>
+  <ul class="check">
+    <li>Tu repositorio en GitHub tiene los commits del taller.</li>
+    <li>El juego funciona y la consola no muestra errores.</li>
+    <li>Sabes explicar al menos dos funciones.</li>
+    <li>Ensayaste la presentación una vez.</li>
+  </ul>
+</section>
+
+<!-- ============ SIEMPRE A MANO ============ -->
+<section class="stop" id="si-falla" data-aid data-block="Siempre a mano" data-title="Cuando algo falla" data-short="Falla">
+  <p class="where">Siempre a mano</p>
+  <h1 tabindex="-1">Cuando algo falla</h1>
+  <p class="lead">Pegaste el código y el juego dejó de funcionar. Abre la consola con F12, copia el texto en rojo y pásale esto a la IA.</p>
+
+  <div class="prompt">
+<pre>Pegué tu código y algo falló.
+- Qué esperaba: [escríbelo]
+- Qué pasó: [escríbelo]
+- Error de la consola (F12): [pega el texto rojo, o escribe «no hay error»]
+
+Este es mi script.js como está ahora:
+[pega aquí tu script.js]
+
+Dime cuál es la causa y dame solo la corrección.</pre>
+  </div>
+
+  <h2>Si en dos intentos no se arregla</h2>
+  <p>Vuelve a tu último commit y pide el cambio otra vez, con más detalle.</p>
+  <div class="prompt" data-kind="Terminal">
+<pre>git restore .</pre>
+  </div>
+  <p>Este comando borra todo lo que cambiaste desde tu último commit. Por eso haces commit después de cada mejora que funciona.</p>
+</section>
+
+<section class="stop" id="entender" data-aid data-block="Siempre a mano" data-title="Para entender tu código" data-short="Entender">
+  <p class="where">Siempre a mano</p>
+  <h1 tabindex="-1">Para entender tu código</h1>
+  <p class="lead">Úsalo con cualquier función que la IA haya escrito y no puedas explicar con tus palabras.</p>
+
+  <div class="prompt">
+<pre>Explícame la función [nombre de la función] como si tuviera que explicársela a mis compañeros en un minuto: qué recibe, qué hace paso a paso y qué devuelve o qué cambia en la página. Sin tecnicismos nuevos.</pre>
+  </div>
+
+  <p class="tip"><strong>Consejo</strong> Después de leer la respuesta, escribe encima de la función un comentario con tu propia explicación. Si no te sale, vuelve a preguntar.</p>
+</section>
+
+</main>
+</div>
+
+<script src="guia.js"></script>
+</body>
+</html>

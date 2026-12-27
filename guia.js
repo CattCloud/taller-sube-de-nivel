@@ -16,6 +16,7 @@
   var prevBlock = null;
   var links = {};
   stops.forEach(function (s, i) {
+    if ('aid' in s.dataset) return;
     var block = s.dataset.block || '';
     var li;
     if (block && block !== prevBlock) {
@@ -134,8 +135,6 @@
         b.className = 'btn';
         b.innerHTML = '<small>' + (nx.dataset.n ? 'Siguiente paso' : 'Siguiente') + '</small>' + esc(nx.dataset.title) + ' →';
         b.addEventListener('click', function () {
-          if (state.done.indexOf(s.id) === -1) state.done.push(s.id);
-          save();
           location.hash = '#' + nx.id;
         });
         foot.appendChild(b);
@@ -159,18 +158,25 @@
     var s = document.getElementById(id);
     if (!s || stops.indexOf(s) === -1) s = stops[0];
     current = s;
+    var isAid = 'aid' in s.dataset;
+    var railId = isAid ? (state.lastMain && links[state.lastMain] ? state.lastMain : mains[0].id) : s.id;
+    if (!isAid) state.max = Math.max(state.max || 0, mains.indexOf(s));
     stops.forEach(function (x) { x.classList.toggle('is-active', x === s); });
     Object.keys(links).forEach(function (k) {
       var a = links[k];
-      if (k === s.id) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-      a.parentNode.classList.toggle('is-done', state.done.indexOf(k) !== -1);
+      if (k === railId) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      a.parentNode.classList.toggle('is-done', mains.indexOf(document.getElementById(k)) < (state.max || 0));
     });
     var n = s.dataset.n;
-    signDot.textContent = n || '';
-    marker.textContent = n || '';
-    signWhere.textContent = n ? 'Paso ' + n + ' de ' + total : (s.dataset.block || s.dataset.title);
-    place(links[s.id], !n);
-    links[s.id].scrollIntoView({ block: 'nearest', inline: 'center' });
+    var rn = document.getElementById(railId).dataset.n;
+    signDot.textContent = rn || '';
+    marker.textContent = rn || '';
+    document.querySelectorAll('.sign-help').forEach(function (h) {
+      if (h.getAttribute('href') === '#' + s.id) h.setAttribute('aria-current', 'page'); else h.removeAttribute('aria-current');
+    });
+    signWhere.textContent = n ? 'Paso ' + n + ' de ' + total : (isAid ? 'Ayuda' : s.dataset.title);
+    place(links[railId], !rn);
+    links[railId].scrollIntoView({ block: 'nearest', inline: 'center' });
     flag.classList.toggle('on', !!resumed);
     if (resumed) setTimeout(function () { flag.classList.remove('on'); }, 4000);
     state.last = s.id;
@@ -184,12 +190,13 @@
     var h = current.querySelector('h1');
     if (h) h.focus({ preventScroll: true });
   });
-  window.addEventListener('resize', function () { if (current) place(links[current.id], !current.dataset.n); });
+  function replace() { var a = document.querySelector('.rail a[aria-current]'); if (a) place(a, !a.querySelector('.dot').textContent); }
+  window.addEventListener('resize', replace);
 
   var start = location.hash.slice(1);
   var resumed = !start && state.last && state.last !== stops[0].id;
   marker.style.transition = 'none';
   show(start || state.last || stops[0].id, resumed);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(links[current.id], !current.dataset.n); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(replace);
   requestAnimationFrame(function () { marker.style.transition = ''; });
 })();

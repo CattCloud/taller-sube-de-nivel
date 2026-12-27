@@ -18,8 +18,8 @@ html { scroll-padding-top: calc(var(--sign-h) + 16px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font); }
 ::selection { background: var(--now); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; text-decoration-color: var(--now); }
-a:hover { text-decoration-color: var(--ink); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
 
 /* ---------- Letrero ---------- */
 .sign { position: sticky; top: 0; z-index: 10; height: var(--sign-h); background: var(--ink); color: #fff;
@@ -39,19 +39,20 @@ main { padding: 44px clamp(16px, 4vw, 64px) 96px 24px; min-width: 0; }
 .rail { position: sticky; top: var(--sign-h); align-self: start; height: calc(100vh - var(--sign-h)); overflow-y: auto;
   padding: 28px 16px 40px clamp(16px, 3vw, 40px); scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 .rail ol { list-style: none; margin: 0; padding: 0; position: relative; }
-.rail ol::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 6px; background: var(--ink); border-radius: 3px; }
+.rail ol::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 10px; background: var(--ink); border-radius: 5px; }
 .rail .zone { font: 800 12px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
   padding: 14px 0 2px 46px; }
 .rail .zone:first-child { padding-top: 0; }
 .rail a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 36px; padding: 2px 8px 2px 0;
-  font-weight: 600; font-size: 15.5px; line-height: 1.25; color: var(--muted); text-decoration: none; border-radius: 6px; }
-.rail a:hover { color: var(--ink); }
+  font-weight: 600; font-size: 15.5px; line-height: 1.25; color: var(--ink); text-decoration: none; border-radius: 6px; }
+.rail a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rail .is-done a { color: var(--muted); }
 .dot { position: relative; z-index: 1; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bg);
   border: 4px solid var(--ink); display: grid; place-items: center; font: 800 13px/1 var(--font);
   font-variant-numeric: tabular-nums; color: var(--ink); }
 .dot.small { width: 18px; height: 18px; margin: 0 7px; }
 .is-done .dot { background: var(--ink); color: #fff; }
-.rail a[aria-current] { color: var(--ink); font-weight: 900; font-size: 17px; }
+.rail a[aria-current] { color: var(--ink); font-weight: 900; font-size: 20px; }
 .rail a[aria-current] .dot { visibility: hidden; }
 .marker { position: absolute; z-index: 2; left: 0; top: 0; width: 44px; height: 44px; margin: -6px 0 0 -6px; border-radius: 50%;
   background: var(--now); border: 6px solid var(--ink); display: grid; place-items: center; font: 900 16px/1 var(--font);
@@ -114,8 +115,8 @@ kbd { background: var(--paper); border: 1px solid var(--ink); border-bottom-widt
 .defs dd { margin: 0; }
 .flow { list-style: none; padding: 0; counter-reset: f; margin: 18px 0; }
 .flow li { counter-increment: f; position: relative; padding: 9px 0 9px 46px; margin: 0; border-bottom: 1px solid var(--rule); }
-.flow li::before { content: counter(f); position: absolute; left: 0; top: 7px; width: 30px; height: 30px; border-radius: 50%;
-  border: 3px solid var(--ink); display: grid; place-items: center; font: 800 14px/1 var(--font); }
+.flow li::before { content: counter(f); position: absolute; left: 0; top: 8px; width: 30px; font: 900 22px/1.3 var(--font);
+  font-variant-numeric: tabular-nums; text-align: center; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 22px 0; }
 .btn { display: inline-block; background: var(--ink); color: #fff; font: 800 16px/1.2 var(--font); text-decoration: none;
   padding: 13px 20px; border-radius: 999px; border: 0; cursor: pointer; transition: transform .15s var(--ease), background .15s; }
@@ -128,7 +129,7 @@ kbd { background: var(--paper); border: 1px solid var(--ink); border-bottom-widt
   margin-top: 48px; padding-top: 22px; border-top: 2px solid var(--ink); }
 .foot .prev { font-weight: 600; color: var(--muted); }
 .foot .btn { margin-left: auto; text-align: left; }
-.foot .btn small { display: block; font: 800 11.5px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--now); }
+.foot .btn small { display: block; font: 800 11.5px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: #d8d4c8; }
 
 /* ---------- Ventana angosta: la línea pasa a una tira ---------- */
 @media (max-width: 980px) {
@@ -136,7 +137,8 @@ kbd { background: var(--paper); border: 1px solid var(--ink); border-bottom-widt
   .rail { position: sticky; top: var(--sign-h); z-index: 9; height: auto; overflow: auto hidden; padding: 12px 16px;
     background: var(--bg); border-bottom: 1px solid var(--rule); scrollbar-width: none; }
   .rail ol { display: flex; align-items: center; gap: 10px; width: max-content; padding: 6px 4px; }
-  .rail ol::before { left: 14px; right: 14px; top: 50%; bottom: auto; width: auto; height: 6px; margin-top: -3px; }
+  .rail ol::before { left: 14px; right: 14px; top: 50%; bottom: auto; width: auto; height: 10px; margin-top: -5px; }
+  .rail a[aria-current] { font-size: 15.5px; }
   .rail .zone, .rail .name { display: none; }
   .rail li.gap { margin-left: 18px; }
   .rail a { min-height: 0; padding: 0; }
@@ -155,8 +157,20 @@ kbd { background: var(--paper); border: 1px solid var(--ink); border-bottom-widt
   .marker, .flag, .copy, .btn { transition: none; }
 }
 .where span::before { content: ""; display: inline-block; width: 14px; height: 2px; background: currentColor; vertical-align: middle; margin: 0 8px 2px 4px; }
-.sign-help { flex: none; font: 800 13px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: #fff;
-  text-decoration: none; padding: 9px 12px; border-radius: 5px; }
-.sign-help:hover { background: var(--now); }
+.sign-help { flex: none; font: 800 13px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: #fff;
+  border: 2px solid #fff; text-decoration: none; padding: 7px 10px; border-radius: 5px; }
+.sign-help:hover, .sign-help[aria-current] { background: #fff; color: var(--ink); }
+.sign-help .short { display: none; }
+.sign-where + .sign-help { margin-left: 4px; }
 .sign-help:focus-visible { outline-color: #fff; }
-@media (max-width: 620px) { .sign-where { display: none; } .sign-help { margin-left: auto; } }
+@media (max-width: 720px) { .sign-help .long { display: none; } .sign-help .short { display: inline; } }
+@media (max-width: 560px) { .sign { gap: 10px; } .sign-title { display: none; } .sign-where { margin-left: 0; color: #fff; font-weight: 800; } .sign-where + .sign-help { margin-left: auto; } }
+@media (min-width: 981px) and (max-height: 800px) {
+  .rail { padding-top: 18px; padding-bottom: 18px; }
+  .rail a { min-height: 30px; padding: 1px 8px 1px 0; }
+  .rail .zone { padding: 9px 0 1px 46px; }
+  .dot { width: 28px; height: 28px; margin: 0 2px; font-size: 12px; }
+  .dot.small { width: 16px; height: 16px; margin: 0 8px; }
+  .marker { width: 40px; height: 40px; margin: -6px 0 0 -4px; font-size: 15px; }
+  .marker.small { width: 28px; height: 28px; margin: -6px 0 0 2px; }
+}

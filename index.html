@@ -414,6 +414,30 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   <div class="adapt" data-adapt="bienvenida">
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
+    <fieldset class="field" data-need="formato" data-falta="elige cómo aparece">
+      <legend>¿Cómo aparece la bienvenida?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="formato" value="una pantalla completa que ocupa todo y luego da paso al juego"><b>Pantalla completa</b> <span>ocupa todo y luego da paso al juego</span></label>
+        <label class="opt"><input type="radio" name="formato" value="un modal: ventana flotante sobre el juego oscurecido"><b>Modal</b> <span>ventana flotante sobre el juego oscurecido</span></label>
+        <label class="opt"><input type="radio" name="formato" value="un drawer: panel que entra desde un lado"><b>Drawer</b> <span>panel que entra desde un lado</span></label>
+        <label class="opt"><input type="radio" name="formato" value="dentro de la misma tarjeta del juego, que pide el nombre y luego muestra el juego"><b>En la tarjeta</b> <span>la misma tarjeta pide el nombre y luego cambia al juego</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" data-need="salida" data-falta="elige cómo se quita">
+      <legend>¿Cómo se quita al entrar?</legend>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="salida" value="se desvanece"><b>Se desvanece</b></label>
+        <label class="opt"><input type="radio" name="salida" value="se desliza hacia fuera"><b>Se desliza</b></label>
+        <label class="opt"><input type="radio" name="salida" value="desaparece sin animación"><b>Sin animación</b></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" data-need="entrar" data-falta="elige cómo se entra">
+      <legend>¿Cómo se entra?</legend>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="entrar" value="con el botón y también con la tecla Enter"><b>Botón y Enter</b></label>
+        <label class="opt"><input type="radio" name="entrar" value="solo con el botón"><b>Solo botón</b></label>
+      </div>
+    </fieldset>
     <div class="field">
       <label class="field-name" for="bienvenida">La bienvenida que elegiste <small>cópiala del chat</small></label>
       <textarea id="bienvenida" name="bienvenida" rows="4" data-req="pega la bienvenida que elegiste"></textarea>
@@ -429,9 +453,11 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
 Cambia esto de la propuesta: {bienvenida-cambio}.
 
 Cómo debe funcionar:
-- Al abrir la página se ve solo la pantalla de bienvenida, con un input para el nombre y un botón.
+- La bienvenida es {formato}.
+- Al abrir la página se ve primero la bienvenida, con un input para el nombre y un botón. No se puede jugar antes de entrar.
+- Se entra {entrar}.
 - Si el nombre está vacío, muestra un aviso y no deja entrar.
-- Al entrar se oculta la bienvenida, aparece el juego y arriba dice «Jugador: [nombre]».
+- Al entrar, la bienvenida {salida}, aparece el juego y arriba dice «Jugador: [nombre]».
 - Guarda el nombre en una variable, porque lo usaré después.
 
 Mantén el estilo de mi temática. Dame solo los bloques nuevos o los que cambian, y dime en qué archivo y en qué lugar va cada uno.</pre>
@@ -471,6 +497,30 @@ Mantén el estilo de mi temática. Dame solo los bloques nuevos o los que cambia
   <div class="adapt" data-adapt="tabla">
   <div class="maker">
     <p class="maker-title">Arma tu prompt</p>
+    <fieldset class="field" data-need="lugar" data-falta="elige dónde se ve la tabla">
+      <legend>¿Dónde se ve la tabla?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="lugar" value="debajo del juego"><b>Debajo del juego</b> <span>siempre en la misma página, bajo la tarjeta</span></label>
+        <label class="opt"><input type="radio" name="lugar" value="en un modal que se puede cerrar"><b>Modal</b> <span>ventana flotante que se cierra</span></label>
+        <label class="opt"><input type="radio" name="lugar" value="en un drawer lateral que se puede cerrar"><b>Drawer</b> <span>panel lateral que se abre y se cierra</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" data-need="cuando" data-falta="elige cuándo aparece">
+      <legend>¿Cuándo aparece?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="cuando" value="se muestra sola al ganar"><b>Al ganar</b> <span>se muestra sola cuando aciertas</span></label>
+        <label class="opt"><input type="radio" name="cuando" value="se abre con un botón «Ver ranking»"><b>Botón «Ver ranking»</b> <span>se abre cuando quieras</span></label>
+        <label class="opt"><input type="radio" name="cuando" value="está siempre visible"><b>Siempre visible</b></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" data-need="primero" data-falta="elige cómo se destaca el primero">
+      <legend>¿Cómo se destaca el primer puesto?</legend>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="primero" value="con una corona"><b>Corona</b></label>
+        <label class="opt"><input type="radio" name="primero" value="con otro color"><b>Otro color</b></label>
+        <label class="opt"><input type="radio" name="primero" value="sin destacarlo"><b>Sin destacar</b></label>
+      </div>
+    </fieldset>
     <div class="field">
       <label class="field-name" for="tabla">La tabla que elegiste <small>cópiala del chat</small></label>
       <textarea id="tabla" name="tabla" rows="4" data-req="pega la tabla que elegiste"></textarea>
@@ -487,7 +537,9 @@ Cambia esto de la propuesta: {tabla-cambio}.
 
 Cómo debe funcionar:
 - Cuando el jugador gana, se guardan su nombre y su cantidad de intentos.
-- Debajo del juego se muestran los 5 mejores puntajes, ordenados de menos a más intentos.
+- La tabla muestra los 5 mejores puntajes, ordenados de menos a más intentos.
+- Se ve {lugar} y {cuando}.
+- El primer puesto va {primero}.
 - Los puntajes no se deben borrar al recargar la página: usa localStorage.
 - Agrega un botón «Cambiar jugador» que vuelva a la bienvenida y deje una partida nueva: otro número secreto, sin intentos ni historial.
 

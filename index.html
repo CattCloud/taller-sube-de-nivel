@@ -364,17 +364,23 @@ Dame, en este orden:
 
   <div class="prompt">
 <pre>Ahora los textos, con la misma temática:
-1. En index.html: el título, el subtítulo, el placeholder del input y el texto de los dos botones.
+1. En index.html: el título visible (h1) y el de la pestaña (title), el subtítulo, el placeholder del input y el texto de los dos botones.
 2. En script.js: los textos que le paso a mostrarMensaje() y los que devuelve obtenerPista(), con sus emojis.
 
-No cambies colores ni la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
+Reglas para los textos:
+- Cada mensaje en máximo 8 palabras, sin contar la pista.
+- En los mensajes debe entenderse si me pasé o me quedé corto.
+- Las cuatro pistas deben dejar claro el orden, de muy cerca a muy lejos.
+
+No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: dame solo el archivo, la línea actual, la línea nueva y cómo probarlo.</pre>
   </div>
 
   <h2>Revisa</h2>
   <ul class="check">
     <li>El título, el subtítulo y los botones usan tu temática.</li>
     <li>Las pistas y los mensajes cambiaron.</li>
-    <li>Hiciste commit: <code>git commit -m "tema: textos y mensajes"</code>.</li>
+    <li>Sin mirar el código, entiendes por la pista si estás cerca o lejos.</li>
+    <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: textos y mensajes"</code>.</li>
   </ul>
 
   <p class="tip"><strong>Consejo</strong> Juega una ronda completa. Hay mensajes que solo aparecen al ganar o al escribir un dato inválido.</p>
@@ -403,7 +409,7 @@ Mantén el estilo de mi temática.</pre>
     <li>Con el nombre vacío no deja entrar.</li>
     <li>Al entrar aparece «Jugador:» con tu nombre.</li>
     <li>El juego funciona igual que antes.</li>
-    <li>Hiciste commit: <code>git commit -m "acceso con nombre"</code>.</li>
+    <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "acceso con nombre"</code>.</li>
   </ul>
 
   <p class="tip"><strong>Consejo</strong> La IA te dará HTML, CSS y JavaScript. Pega cada bloque en su archivo, en el orden que indique.</p>
@@ -436,7 +442,7 @@ Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos,
     <li>La tabla está ordenada de menos a más intentos.</li>
     <li>Recargas la página y los puntajes siguen ahí.</li>
     <li>«Cambiar jugador» vuelve a la bienvenida.</li>
-    <li>Hiciste commit: <code>git commit -m "tabla de puntajes"</code>.</li>
+    <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tabla de puntajes"</code>.</li>
   </ul>
 
   <p class="tip"><strong>Consejo</strong> La tabla se guarda en tu navegador, así que cada computadora tiene la suya. Para llenarla, juega con dos o tres nombres distintos.</p>

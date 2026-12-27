@@ -330,14 +330,14 @@ Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google 
 Usa los colores y la fuente de la temática que elegí.
 Cambia esto de la propuesta: {ajuste}.
 
-Cambia solo el aspecto. No cambies textos, tamaños, estructura ni la lógica del juego. Cuida que todo se lea bien sobre su fondo.
+Cambia solo el aspecto. No cambies textos, tamaños, estructura ni la lógica del juego. Cuida que todo se lea bien sobre su fondo: si un color de la temática es oscuro sobre fondo oscuro (o claro sobre claro), usa para los textos una versión que contraste.
 
 Dame, en este orden:
 1. styles.css: esta vez el archivo completo, con todas mis reglas, sin quitar ninguna. Lo voy a reemplazar entero.
 2. index.html: la línea &lt;link&gt; de la fuente de Google Fonts y dónde pegarla.
 3. Un archivo nuevo, estilos.js, con los colores que hoy están escritos en script.js (mensajes, borde y sombra de la tarjeta), cada uno en una const con un nombre claro. Dámelo completo.
 4. index.html: la línea &lt;script&gt; para cargar estilos.js antes de script.js. Explícame en dos líneas por qué importa el orden.
-5. script.js: no lo reescribas. Dime qué línea reemplazo y por cuál, para usar esas constantes en lugar de los colores escritos.</pre>
+5. script.js: esta vez el archivo completo, cambiando solo los colores escritos por esas constantes. No cambies textos, comentarios, nombres ni lógica.</pre>
   </div>
   </div>
 
@@ -349,6 +349,7 @@ Dame, en este orden:
     <li>En <code>index.html</code>, <code>estilos.js</code> está antes de <code>script.js</code>.</li>
     <li>Los mensajes y el brillo al ganar usan los colores nuevos.</li>
     <li>El juego funciona igual que antes y la consola no muestra errores.</li>
+    <li>En VS Code, abre Control de código fuente y haz clic en <code>script.js</code>: solo cambiaron colores.</li>
     <li>Cambiaste a mano un color del botón en <code>styles.css</code> y viste el resultado.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: aspecto"</code>.</li>
   </ul>

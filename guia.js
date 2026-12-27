@@ -132,7 +132,7 @@
             var box = scope.querySelector('[data-need="' + key + '"]');
             var label = el && el.dataset.req;
             if (!t && (label || box)) {
-              label = label || (box && box.dataset.falta) || (key === 'funcion' ? 'elige una función' : 'elige o escribe una característica');
+              label = label || (key === 'funcion' ? 'elige una función' : 'elige o escribe una característica');
               if (!need) need = { label: label, el: el };
               t = '[' + label + ']';
             }

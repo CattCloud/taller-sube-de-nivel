@@ -212,7 +212,7 @@
     function paint() {
       listEl.innerHTML = names.map(function (n, i) {
         var f = code[scope.dataset.adapt + ':' + n];
-        return '<li class="' + (f ? 'ok' : '') + '"><code>' + n + '</code> ' + (f ? 'listo, ' + f.lines + (f.lines === 1 ? ' línea' : ' líneas') : all[i].slice(-1) === '?' ? 'solo si ya lo creaste (paso 6)' : 'falta') + '</li>';
+        return '<li class="' + (f ? 'ok' : '') + '"><code>' + n + '</code> ' + (f ? 'listo, ' + f.lines + (f.lines === 1 ? ' línea' : ' líneas') : all[i].slice(-1) === '?' ? 'solo si ya lo creaste' : 'falta') + '</li>';
       }).join('') + wrong.map(function (n) {
         return '<li class="bad">No usé <code>' + esc(n) + '</code>: el nombre debe ser ' + names.join(', ') + '.</li>';
       }).join('');

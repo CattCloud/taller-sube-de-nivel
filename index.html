@@ -16,6 +16,7 @@
   <a class="sign-title" href="#inicio">Sube de nivel tu juego</a>
   <span class="sign-where" id="signWhere"></span>
   <a class="sign-help" href="#si-falla"><span class="long">¿Algo falló?</span><span class="short">Falló</span></a>
+  <a class="sign-help" href="#chat-lleno"><span class="long">¿Chat lleno?</span><span class="short">Chat</span></a>
   <a class="sign-help" href="#entender"><span class="long">Entender el código</span><span class="short">Entender</span></a>
 </header>
 
@@ -388,11 +389,19 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   </div>
   </div>
 
+  <h2>Guarda tu contexto</h2>
+  <p>La IA olvida cuando el chat se llena o abres otro. Un archivo de contexto guarda lo que decidiste, y lo controlas tú. El código dice cómo está tu juego; este archivo dice qué elegiste.</p>
+  <div class="prompt">
+<pre>Crea un archivo contexto.md con lo que decidimos hasta ahora: mi temática, los colores, la fuente, el estilo de los textos (con o sin emojis), mis archivos y para qué sirve cada uno, los nombres de las constantes de estilos.js, las reglas de trabajo y lo que falta hacer. Máximo 30 líneas. Dame solo el contenido del archivo.</pre>
+  </div>
+  <p>En VS Code crea el archivo <code>contexto.md</code> en la carpeta de tu juego, pega la respuesta y guarda.</p>
+
   <h2>Revisa</h2>
   <ul class="check">
     <li>El título, el subtítulo y los botones usan tu temática.</li>
     <li>Las pistas y los mensajes cambiaron.</li>
     <li>Sin mirar el código, entiendes por la pista si estás cerca o lejos.</li>
+    <li>Tienes <code>contexto.md</code> en la carpeta de tu juego.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: textos y mensajes"</code>.</li>
   </ul>
 
@@ -404,6 +413,8 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   <p class="where">Paso 8 de 11 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
+
+  <p class="tip"><strong>Antes de empezar</strong> Abre un chat nuevo, para que no se llene a mitad de camino. Usa <a href="#chat-lleno">el prompt para continuar en otro chat</a> y vuelve aquí.</p>
 
   <h2>1 · Los textos</h2>
   <div class="prompt">
@@ -507,6 +518,11 @@ Reglas fijas:
 - Usa los nombres de constantes que ya existen en estilos.js.</pre>
   </div>
 
+  <h2>Actualiza tu contexto</h2>
+  <div class="prompt">
+<pre>Actualiza mi contexto.md con lo que agregamos: la bienvenida y la tabla de puntajes, los nombres nuevos de funciones, id y constantes, y lo que falta hacer. Máximo 40 líneas. Dame el archivo completo.</pre>
+  </div>
+
   <h2>Revisa</h2>
   <ul class="check">
     <li>La IA te preguntó antes de escribir código y respetó tus respuestas.</li>
@@ -514,6 +530,7 @@ Reglas fijas:
     <li>La tabla está ordenada de menos a más intentos.</li>
     <li>Recargas la página y los puntajes siguen ahí.</li>
     <li>«Cambiar jugador» vuelve a la bienvenida y empieza una partida limpia.</li>
+    <li>Actualizaste <code>contexto.md</code>.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tabla de puntajes"</code>.</li>
   </ul>
 
@@ -641,6 +658,56 @@ Dime cuál es la causa y dame solo la corrección.</pre>
 <pre>git restore .</pre>
   </div>
   <p>Este comando borra todo lo que cambiaste desde tu último commit. Por eso haces commit después de cada mejora que funciona.</p>
+</section>
+
+<section class="stop" id="chat-lleno" data-aid data-block="Siempre a mano" data-title="Continuar en otro chat" data-short="Chat">
+  <p class="where">Siempre a mano</p>
+  <h1 tabindex="-1">Continuar en otro chat</h1>
+  <p class="lead">Úsalo si el asistente avisa que el chat está lleno, si llegaste al límite o antes de empezar un bloque nuevo. Haz commit primero.</p>
+
+  <div class="adapt" data-adapt="seguir">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <p class="field-name">Tus archivos, como están ahora</p>
+      <label class="pick"><input type="file" multiple accept=".html,.css,.js,.md" data-files="index.html styles.css script.js estilos.js? contexto.md?"><span>Elegir archivos</span></label>
+      <ul class="files" aria-live="polite"></ul>
+    </div>
+    <div class="field">
+      <label class="field-name" for="mitema">Tu temática <small>solo si todavía no tienes contexto.md</small></label>
+      <input type="text" id="mitema" name="mitema" autocomplete="off">
+    </div>
+  </div>
+  <div class="prompt">
+<pre>Actúa como mi tutor de programación. Soy estudiante principiante y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript. Venimos de otro chat.
+
+Reglas para todas tus respuestas:
+1. Trabaja solo sobre mi código. No cambies los nombres de mis variables, funciones ni id.
+2. No reescribas mis archivos completos, salvo que te lo pida.
+3. Para cada bloque de código dime en qué archivo va y en qué lugar exacto.
+4. Usa JavaScript sencillo y explica lo que sea nuevo.
+5. No uses librerías ni archivos nuevos, salvo que yo lo pida.
+6. Responde en español.
+
+Mi temática es: {mitema}.
+Por ahora no cambies nada: confirma en 3 líneas la temática y qué hace el juego.
+
+contexto.md:
+{contexto.md?}
+
+index.html:
+{index.html}
+
+styles.css:
+{styles.css}
+
+script.js:
+{script.js}
+
+estilos.js:
+{estilos.js?}</pre>
+  </div>
+  </div>
 </section>
 
 <section class="stop" id="entender" data-aid data-block="Siempre a mano" data-title="Para entender tu código" data-short="Entender">

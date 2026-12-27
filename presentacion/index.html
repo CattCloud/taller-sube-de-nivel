@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación · Sube de nivel tu juego</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="presentacion.css">
+</head>
+<body>
+<!--
+  Teclas: flechas, espacio o AvPág/RePág para avanzar y volver · F pantalla completa · T inicia o pausa el tiempo.
+  data-pasos="n": clics internos de la diapositiva. data-en="k": aparece en el clic k. data-marca="k": recibe la clase «on» desde el clic k.
+  data-guia: pasos de la guía que se resaltan abajo. data-min: minutos del contador (cámbialos aquí).
+-->
+<main id="escenario">
+
+<!-- ===== INICIO ===== -->
+<section class="d portada" data-bloque="Taller">
+  <h1>Sube de nivel tu juego</h1>
+  <p class="bajada">Hoy mejoras «Adivina el Número» con ayuda de la IA.</p>
+  <div class="secreto" id="secreto" aria-hidden="true">50</div>
+</section>
+
+<section class="d" data-bloque="Punto de partida">
+  <h2>Qué te llevas hoy</h2>
+  <div class="dos">
+    <ul class="grande">
+      <li>Tu juego con una temática propia</li>
+      <li>Ingreso con nombre y tabla de puntajes</li>
+      <li>Una mejora elegida por ti</li>
+      <li>Una forma ordenada de trabajar con IA</li>
+    </ul>
+    <div>
+      <h3>Cómo avanzamos</h3>
+      <ol class="filas">
+        <li>Explico lo nuevo.</li>
+        <li>Sigues el paso en la guía.</li>
+        <li>Marcas «Revisa» antes de continuar.</li>
+      </ol>
+      <p class="enlace"><a href="../" target="_blank" rel="noopener">cattcloud.github.io/taller-sube-de-nivel</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="d" data-bloque="Punto de partida" data-guia="1 2">
+  <h2>Las 4 funciones de tu juego</h2>
+  <dl class="funciones">
+    <div><dt>verificarIntento()</dt><dd>Valida el número, cuenta el intento y decide si ganaste.</dd></div>
+    <div><dt>obtenerPista(intento, secreto)</dt><dd>Devuelve qué tan cerca estuviste.</dd></div>
+    <div><dt>mostrarMensaje(texto, color)</dt><dd>Escribe el mensaje en la página.</dd></div>
+    <div><dt>reiniciarJuego()</dt><dd>Genera otro número y deja todo como al inicio.</dd></div>
+  </dl>
+  <p class="pregunta">¿Cuáles se ejecutan al hacer clic en «Adivinar»?</p>
+</section>
+
+<section class="d ahora" data-bloque="Punto de partida" data-guia="1 2" data-min="10">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-1" target="_blank" rel="noopener"><b>1</b>Ten tu juego listo</a></li><li><a href="../#paso-2" target="_blank" rel="noopener"><b>2</b>Recorre el código</a></li></ul>
+</section>
+
+<!-- ===== TRABAJAR CON IA ===== -->
+<section class="d" data-bloque="Cómo trabajar con IA" data-guia="3" data-pasos="2">
+  <h2>Contexto: la IA solo conoce lo que le pegas</h2>
+  <div class="ctx" data-marca="2">
+    <div class="ctx-pc"><h3>Tu computadora</h3></div>
+    <div class="ctx-chat"><h3>El chat</h3>
+      <div class="globo yo" data-en="1">¿Qué hace mi botón?</div>
+      <div class="globo ia" data-en="1" data-sale="2">No veo tu código. ¿Me lo pegas?</div>
+      <div class="globo ia fin" data-en="2">Tu botón <code>btnAdivinar</code> llama a <code>verificarIntento()</code>.</div>
+    </div>
+    <span class="archivo a1">index.html</span><span class="archivo a2">styles.css</span><span class="archivo a3">script.js</span>
+  </div>
+</section>
+
+<section class="d" data-bloque="Cómo trabajar con IA" data-guia="3" data-pasos="2">
+  <h2>Un pedido vago y uno preciso</h2>
+  <div class="dos iguales">
+    <div class="pedido vago"><h3>Vago</h3><p>Mejora mi juego, que se vea más bonito.</p><p class="nota" data-en="1">La IA decide todo por ti y puede cambiar lo que ya funcionaba.</p></div>
+    <div class="pedido preciso" data-en="2"><h3>Preciso</h3>
+      <p><mark>Cambia el botón «Adivinar» a un verde más oscuro.</mark> <mark>Solo en styles.css.</mark> <mark>No toques script.js.</mark></p>
+      <ol class="partes"><li>Qué cambia</li><li>Dónde</li><li>Qué se queda igual</li></ol></div>
+  </div>
+</section>
+
+<section class="d" data-bloque="Cómo trabajar con IA" data-guia="3" data-pasos="2">
+  <h2>El flujo se repite en cada mejora</h2>
+  <ol class="flujo" data-marca="1">
+    <li class="commit">Guarda <small>commit</small></li><li>Da contexto</li><li>Pide un solo cambio</li><li>Pega</li>
+    <li class="prueba">Prueba</li><li>Si falla, pasa el error</li><li>Entiende</li><li>Guarda <small>commit</small></li>
+  </ol>
+  <p class="retorno" data-en="2"><strong>¿Dos intentos y sigue fallando?</strong> Vuelve a tu último commit: <code>git restore .</code> Pide el cambio otra vez, con más detalle.</p>
+</section>
+
+<section class="d" data-bloque="Cómo trabajar con IA" data-guia="3" data-pasos="2">
+  <h2>La IA también se equivoca</h2>
+  <div class="dos iguales codigos">
+    <div><h3>Tu HTML</h3><pre>&lt;button id="<mark>btnAdivinar</mark>"&gt;</pre></div>
+    <div><h3>Lo que escribió la IA</h3><pre>document.getElementById(
+  '<mark>botonAdivinar</mark>'
+)</pre></div>
+  </div>
+  <pre class="consola" data-en="1">Uncaught TypeError: Cannot read properties of null
+(reading 'addEventListener')</pre>
+  <ol class="linea" data-en="2"><li>Abre la consola con F12</li><li>Compara los <code>id</code></li><li>Pásale el error con «¿Algo falló?»</li></ol>
+</section>
+
+<section class="d ahora" data-bloque="Cómo trabajar con IA" data-guia="3" data-min="5">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-3" target="_blank" rel="noopener"><b>3</b>Presenta tu juego a la IA</a></li></ul>
+  <p>1. Haz tu primer commit.<br>2. Presenta tu juego con «Empezar un chat».</p>
+  <p>Todavía no pidas ningún cambio.</p>
+</section>
+
+<!-- ===== TEMÁTICA ===== -->
+<section class="d" data-bloque="Tu temática" data-guia="4 5 6" data-pasos="2">
+  <h2>Dos archivos JS: el orden importa</h2>
+  <div class="orden" data-marca="2">
+    <div><h3>index.html</h3>
+      <div class="cargas"><pre class="c1">&lt;script src="estilos.js"&gt;&lt;/script&gt;</pre><pre class="c2">&lt;script src="script.js"&gt;&lt;/script&gt;</pre></div>
+      <p class="nota">El navegador los carga de arriba hacia abajo.</p></div>
+    <div><h3>estilos.js <small>guarda los colores</small></h3><pre>const <mark>colorMensajeInicial</mark> = '#b8506a';</pre>
+      <h3>script.js <small>los usa</small></h3><pre>mostrarMensaje('¡Bienvenido!', <mark>colorMensajeInicial</mark>);</pre></div>
+  </div>
+  <p class="resultado bien" data-en="1" data-sale="2">Funciona: el color ya existe cuando <code>script.js</code> lo pide.</p>
+  <pre class="consola encima" data-en="2">Al revés: Uncaught ReferenceError: colorMensajeInicial is not defined</pre>
+</section>
+
+<section class="d ahora" data-bloque="Tu temática" data-guia="4 5 6" data-min="35">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-4" target="_blank" rel="noopener"><b>4</b>Elige tu temática</a></li><li><a href="../#paso-5" target="_blank" rel="noopener"><b>5</b>Cambia el aspecto</a></li><li><a href="../#paso-6" target="_blank" rel="noopener"><b>6</b>Cambia los textos y mensajes</a></li></ul>
+</section>
+
+<!-- ===== MEMORIA ===== -->
+<section class="d" data-bloque="Memoria del proyecto" data-guia="7" data-pasos="2">
+  <h2>La memoria del chat se llena</h2>
+  <div class="memoria">
+    <div class="ventana" data-marca="1"><div class="rollo" data-marca="2">
+      <div class="globo yo clave">Mi temática es Pacto con el Shinigami.</div>
+      <div class="globo ia">Listo, colores rojo vino y negro.</div>
+      <div class="globo yo">Aquí va mi styles.css completo…</div>
+      <div class="globo ia">Te paso los cambios.</div>
+      <div class="globo yo">Ahora cambia los mensajes.</div>
+      <div class="globo ia">Aquí tienes las líneas nuevas.</div>
+      <div class="globo yo" data-en="2">¿Cuál era mi temática?</div>
+      <div class="globo ia" data-en="2">No tengo ese dato. ¿Me lo recuerdas?</div>
+    </div></div>
+    <div class="texto"><p>Todo lo que escribes y lo que responde ocupa espacio. Eso se llama <strong>ventana de contexto</strong>.</p>
+      <p data-en="1">Cuando se llena, lo primero queda fuera o el chat ya no te deja seguir.</p></div>
+  </div>
+</section>
+
+<section class="d" data-bloque="Memoria del proyecto" data-guia="7" data-pasos="1">
+  <h2>contexto.md es la memoria que controlas tú</h2>
+  <div class="dos ancho">
+    <pre class="doc"># contexto.md
+
+## 3. La temática
+Un espíritu de la muerte oculta el número secreto.
+
+## 4. Voz
+Tono gótico y burlón. Máximo 8 palabras. Sin emojis.
+
+## 5. Diseño
+#7a1029 (rojo vino): bordes y botón principal.</pre>
+    <div><h3>Guarda lo estable</h3>
+      <ul class="grande menor"><li>Tu temática y su voz</li><li>Colores y fuente</li><li>Lo que decidiste y por qué</li><li>Tus reglas de trabajo</li></ul>
+      <p class="amarillo" data-en="1"><strong>Chat nuevo</strong> Le das tus archivos y <code>contexto.md</code>. Ya sabe en qué proyecto está.</p></div>
+  </div>
+</section>
+
+<section class="d" data-bloque="Memoria del proyecto" data-guia="7" data-pasos="1">
+  <h2>Del chat al agente</h2>
+  <table class="compara">
+    <thead><tr><td></td><th>Chat</th><th data-en="1">Agente</th></tr></thead>
+    <tbody>
+      <tr><th>Tu código</th><td>Lo pegas tú</td><td data-en="1">Lo lee en tu carpeta</td></tr>
+      <tr><th>Los cambios</th><td>Los pegas tú</td><td data-en="1">Edita los archivos</td></tr>
+      <tr><th>Las pruebas</th><td>Las haces tú</td><td data-en="1">Puede ejecutar comandos</td></tr>
+      <tr><th>El contexto</th><td><code>contexto.md</code></td><td data-en="1"><code>CLAUDE.md</code> o <code>AGENTS.md</code></td></tr>
+    </tbody>
+  </table>
+  <p class="pregunta" data-en="1">Demostración</p>
+</section>
+
+<section class="d ahora" data-bloque="Memoria del proyecto" data-guia="7" data-min="5">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-contexto" target="_blank" rel="noopener"><b>7</b>Guarda tu contexto</a></li></ul>
+</section>
+
+<section class="d ahora descanso" data-bloque="Descanso" data-min="10">
+  <h2>Descanso</h2>
+  <p>Antes de levantarte, haz commit.</p>
+</section>
+
+<!-- ===== ACCESO Y PUNTAJES ===== -->
+<section class="d" data-bloque="Acceso y puntajes" data-guia="8 9" data-pasos="3">
+  <h2>Pide por partes, en el mismo chat</h2>
+  <ol class="etapas">
+    <li data-marca="1"><h3>Los textos</h3><p>«Propónme 3 opciones.»</p><small>Eliges una.</small></li>
+    <li data-marca="2"><h3>La forma</h3><p>«Hazme un cuestionario y espera mis respuestas.»</p><small>Respondes 1b 2a.</small></li>
+    <li data-marca="3"><h3>El código</h3><p>«Constrúyela con lo que elegí.»</p><small>Pegas y pruebas.</small></li>
+  </ol>
+</section>
+
+<section class="d ahora" data-bloque="Acceso y puntajes" data-guia="8" data-min="15">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-8" target="_blank" rel="noopener"><b>8</b>Pide el nombre del jugador</a></li></ul>
+</section>
+
+<section class="d" data-bloque="Acceso y puntajes" data-guia="9" data-pasos="2">
+  <h2>localStorage guarda aunque recargues</h2>
+  <div class="dos iguales guarda" data-marca="1">
+    <div><h3>Una variable</h3><pre>let intentos = 0;</pre><div class="valor"><span data-sale="1">4</span><span data-en="1">0</span></div><p class="nota" data-en="1">Vuelve a empezar.</p></div>
+    <div><h3>localStorage</h3><pre>localStorage.setItem('record', 4);</pre><div class="valor queda"><span>4</span></div><p class="nota" data-en="1">Sigue en tu navegador.</p></div>
+  </div>
+  <p class="recarga" data-en="1">Se recargó la página</p>
+  <p class="amarillo" data-en="2"><strong>Solo guarda texto</strong> Por eso la IA usa <code>JSON.stringify</code> al guardar una lista y <code>JSON.parse</code> al leerla.</p>
+</section>
+
+<section class="d" data-bloque="Acceso y puntajes" data-guia="9" data-pasos="3">
+  <h2>De una lista de objetos a tu tabla</h2>
+  <div class="dos iguales lista">
+    <div><h3>La lista</h3><pre>let puntajes = [
+<span data-marca="1" data-pasa="2">  { nombre: 'Ana',  intentos: 4 },</span>
+<span data-marca="2" data-pasa="3">  { nombre: 'Luis', intentos: 6 },</span>
+<span data-marca="3">  { nombre: 'Rosa', intentos: 9 }</span>
+];</pre>
+    <h3>Recorrerla</h3><pre>puntajes.forEach((puntaje) =&gt; {
+  // dibuja una fila con
+  // puntaje.nombre y puntaje.intentos
+});</pre></div>
+    <div><h3>La página</h3><table class="ranking"><thead><tr><th>Puesto</th><th>Nombre</th><th>Intentos</th></tr></thead><tbody>
+      <tr data-en="1"><td>1</td><td>Ana</td><td>4</td></tr><tr data-en="2"><td>2</td><td>Luis</td><td>6</td></tr><tr data-en="3"><td>3</td><td>Rosa</td><td>9</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="d ahora" data-bloque="Acceso y puntajes" data-guia="9" data-min="30">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-9" target="_blank" rel="noopener"><b>9</b>Agrega la tabla de puntajes</a></li></ul>
+</section>
+
+<!-- ===== MEJORA Y CIERRE ===== -->
+<section class="d" data-bloque="Tu mejora" data-guia="10" data-pasos="1">
+  <h2>Elige una mejora que puedas explicar</h2>
+  <div class="dos iguales">
+    <div class="pedido"><h3>Pequeña</h3><p>Un sonido al ganar.</p><p class="nota">Una función nueva. La cuentas en un minuto.</p></div>
+    <div class="pedido vago"><h3>Demasiado grande</h3><p>Multijugador en línea.</p><p class="nota">Necesita un servidor. No entra en el taller.</p></div>
+  </div>
+  <p class="amarillo" data-en="1"><strong>¿La IA usó algo que no conoces?</strong> Abre «Entender el código» y elige «Algo que no conozco».</p>
+</section>
+
+<section class="d ahora" data-bloque="Tu mejora" data-guia="10" data-min="10">
+  <h2>Ahora tú</h2>
+  <ul><li><a href="../#paso-10" target="_blank" rel="noopener"><b>10</b>Tu propia mejora</a></li></ul>
+</section>
+
+<section class="d" data-bloque="Cierre" data-guia="11">
+  <h2>El miércoles 30 presentas tu juego</h2>
+  <div class="dos">
+    <ol class="filas altas">
+      <li><strong>Demo.</strong> Tu temática y una ronda completa.</li>
+      <li><strong>Código.</strong> Una función: qué recibe, qué hace y qué devuelve.</li>
+      <li><strong>Mejoras.</strong> Qué agregaste y qué fue lo más difícil.</li>
+    </ol>
+    <div><div class="tres">3 <small>minutos</small></div>
+      <p>Antes de irte, sube todo a GitHub con el <a href="../#paso-11" target="_blank" rel="noopener">paso 11</a>.</p></div>
+  </div>
+</section>
+
+</main>
+<script src="presentacion.js"></script>
+</body>
+</html>

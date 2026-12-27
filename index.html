@@ -110,11 +110,24 @@
 </section>
 
 <!-- ============ BLOQUE 2 ============ -->
-<section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="El flujo">
+<section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="Presenta tu juego a la IA">
   <p class="where">Paso 3 de 11 <span>Cómo trabajar con IA</span></p>
-  <h1 tabindex="-1">El flujo</h1>
-  <p class="lead">La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites los mismos ocho pasos.</p>
+  <h1 tabindex="-1">Presenta tu juego a la IA</h1>
+  <p class="lead">En este paso haces dos cosas: guardas tu juego con un commit y se lo presentas a la IA. Todavía no le pides ningún cambio.</p>
 
+  <h2>1 · Haz tu primer commit del taller</h2>
+  <p>En la terminal de VS Code, dentro de la carpeta de tu juego:</p>
+  <div class="prompt" data-kind="Terminal">
+<pre>git add .
+git commit -m "punto de partida del taller"</pre>
+  </div>
+  <p>Si la terminal dice que la carpeta no es un repositorio, corre antes <code>git init</code>.</p>
+
+  <h2>2 · Abre tu primer chat</h2>
+  <p>Cada vez que abras un chat, la IA empieza sin saber nada de tu juego. Preséntaselo con <a href="#empezar-chat">Empezar un chat</a>, que tienes siempre arriba, y después vuelve aquí.</p>
+
+  <h2>El flujo que vas a repetir</h2>
+  <p>La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites estas ocho acciones. En este paso ya hiciste las dos primeras; el primer cambio en tu código llega en el paso 5.</p>
   <ol class="flow">
     <li><strong>Guarda.</strong> Haz un commit antes de pedir nada. Si algo se rompe, vuelves ahí.</li>
     <li><strong>Da contexto.</strong> La IA solo conoce el código que le pegas.</li>
@@ -125,17 +138,6 @@
     <li><strong>Entiende.</strong> Pide que te explique lo que no conozcas.</li>
     <li><strong>Guarda</strong> la mejora con otro commit.</li>
   </ol>
-
-  <h2>Haz tu primer commit del taller</h2>
-  <p>En la terminal de VS Code, dentro de la carpeta de tu juego:</p>
-  <div class="prompt" data-kind="Terminal">
-<pre>git add .
-git commit -m "punto de partida del taller"</pre>
-  </div>
-  <p>Si la terminal dice que la carpeta no es un repositorio, corre antes <code>git init</code>.</p>
-
-  <h2>Abre tu primer chat</h2>
-  <p>Cada vez que abras un chat, la IA empieza sin saber nada de tu juego. Preséntaselo con <a href="#empezar-chat">Empezar un chat</a>, que tienes siempre arriba, y después vuelve aquí.</p>
 
   <h2>Revisa</h2>
   <ul class="check">
@@ -629,7 +631,7 @@ Reglas fijas:
 git commit -m "mejoras del taller"
 git push</pre>
   </div>
-  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code>, <code>script.js</code> y <code>estilos.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>.</p>
+  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code>, <code>script.js</code> y <code>estilos.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>. Si tu tabla está en una ventana nueva, copia también <code>ranking.html</code>.</p>
 
   <h2>Tu presentación</h2>
   <ol>

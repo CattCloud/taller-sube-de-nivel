@@ -21,7 +21,7 @@
 </header>
 
 <div class="layout">
-<nav class="rail" id="rail" aria-label="Estaciones de la guía"></nav>
+<nav class="rail" id="rail" aria-label="Pasos de la guía"></nav>
 
 <main id="main">
 
@@ -40,21 +40,21 @@
   </ul>
 
   <h2>Cómo usar la guía</h2>
-  <p>Son 11 estaciones. Cada una trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada estación usa lo que dejó la anterior.</p>
-  <p>La guía recuerda dónde te quedaste. Si cambias de ventana o cierras la pestaña, al volver se abre en tu estación.</p>
+  <p>Son 11 pasos. Cada uno trae una explicación corta, un prompt para copiar y una lista para revisar el resultado. Avanza en orden, porque cada paso usa lo que dejó el anterior.</p>
+  <p>La guía recuerda dónde te quedaste. Si cambias de ventana o cierras la pestaña, al volver se abre en tu paso.</p>
 </section>
 
 <!-- ============ ANTES DE EMPEZAR ============ -->
 <section class="stop" id="antes" data-title="Antes de empezar" data-short="Antes">
   <p class="where">Trabajo previo</p>
   <h1 tabindex="-1">Antes de empezar</h1>
-  <p class="lead">Ten esto abierto y funcionando antes de la estación 1.</p>
+  <p class="lead">Ten esto abierto y funcionando antes del paso 1.</p>
 
   <h2>Revisa</h2>
   <ul class="check">
     <li>VS Code con la extensión Live Server.</li>
     <li>Google Chrome.</li>
-    <li>La carpeta de tu juego abierta en VS Code. Si no lo terminaste, en la estación 1 descargas el proyecto base.</li>
+    <li>La carpeta de tu juego abierta en VS Code. Si no lo terminaste, en el paso 1 descargas el proyecto base.</li>
     <li>Sesión iniciada en un asistente de IA gratuito: <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> o <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</li>
   </ul>
 
@@ -63,7 +63,7 @@
 
 <!-- ============ BLOQUE 1 ============ -->
 <section class="stop" id="paso-1" data-n="1" data-block="Punto de partida" data-title="Ten tu juego listo">
-  <p class="where">Estación 1 de 11 <span>Punto de partida</span></p>
+  <p class="where">Paso 1 de 11 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Ten tu juego listo</h1>
   <p class="lead">Necesitas el juego como quedó al final del Lab 11: la tarjeta, las pistas, el historial y el botón para jugar de nuevo.</p>
   <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. Después pasas las mejoras a tu propio juego.</p>
@@ -91,7 +91,7 @@
 </section>
 
 <section class="stop" id="paso-2" data-n="2" data-block="Punto de partida" data-title="Recorre el código">
-  <p class="where">Estación 2 de 11 <span>Punto de partida</span></p>
+  <p class="where">Paso 2 de 11 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Recorre el código</h1>
   <p class="lead">Antes de pedirle cambios a la IA, ubica las cuatro funciones de <code>script.js</code>. Son las que vas a explicar en tu presentación.</p>
 
@@ -113,7 +113,7 @@
 
 <!-- ============ BLOQUE 2 ============ -->
 <section class="stop" id="paso-3" data-n="3" data-block="Cómo trabajar con IA" data-title="El flujo">
-  <p class="where">Estación 3 de 11 <span>Cómo trabajar con IA</span></p>
+  <p class="where">Paso 3 de 11 <span>Cómo trabajar con IA</span></p>
   <h1 tabindex="-1">El flujo</h1>
   <p class="lead">La IA escribe rápido, pero no ve tu computadora ni sabe si su código funcionó. Por eso en cada mejora repites los mismos ocho pasos.</p>
 
@@ -145,7 +145,7 @@ git commit -m "punto de partida del taller"</pre>
 </section>
 
 <section class="stop" id="paso-4" data-n="4" data-block="Cómo trabajar con IA" data-title="Dale contexto a la IA">
-  <p class="where">Estación 4 de 11 <span>Cómo trabajar con IA</span></p>
+  <p class="where">Paso 4 de 11 <span>Cómo trabajar con IA</span></p>
   <h1 tabindex="-1">Dale contexto a la IA</h1>
   <p class="lead">Abre un chat nuevo en tu asistente y pega este prompt con tus tres archivos. Las reglas que pone valen para toda la conversación.</p>
 
@@ -187,9 +187,9 @@ script.js:
 
 <!-- ============ BLOQUE 3 ============ -->
 <section class="stop" id="paso-5" data-n="5" data-block="Tu temática" data-title="Elige tu temática">
-  <p class="where">Estación 5 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 5 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Elige tu temática</h1>
-  <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y pasa a la estación 6. Si no, pide propuestas.</p>
+  <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y sigue con el paso 6. Si no, pide propuestas.</p>
 
   <div class="prompt">
 <pre>Quiero darle a mi juego una temática propia. Propónme 5 temáticas que tengan relación con adivinar un número (por ejemplo: magia, año de la suerte chino, oráculo). Para cada una dame, en una línea: el nombre, la idea y cómo hablarían los mensajes del juego. Todavía no escribas código.</pre>
@@ -204,9 +204,9 @@ script.js:
 </section>
 
 <section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia el aspecto">
-  <p class="where">Estación 6 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 6 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia el aspecto</h1>
-  <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en la estación siguiente.</p>
+  <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en el paso siguiente.</p>
 
   <div class="prompt">
 <pre>Elijo esta temática: [escribe tu temática].
@@ -231,7 +231,7 @@ Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estruct
 </section>
 
 <section class="stop" id="paso-7" data-n="7" data-block="Tu temática" data-title="Cambia los textos y mensajes">
-  <p class="where">Estación 7 de 11 <span>Tu temática</span></p>
+  <p class="where">Paso 7 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia los textos y mensajes</h1>
   <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
 
@@ -256,7 +256,7 @@ No cambies la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
 
 <!-- ============ BLOQUE 4 ============ -->
 <section class="stop" id="paso-8" data-n="8" data-block="Acceso y puntajes" data-title="Pide el nombre del jugador">
-  <p class="where">Estación 8 de 11 <span>Acceso y puntajes</span></p>
+  <p class="where">Paso 8 de 11 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
 
@@ -284,7 +284,7 @@ Mantén el estilo de mi temática.</pre>
 </section>
 
 <section class="stop" id="paso-9" data-n="9" data-block="Acceso y puntajes" data-title="Agrega la tabla de puntajes">
-  <p class="where">Estación 9 de 11 <span>Acceso y puntajes</span></p>
+  <p class="where">Paso 9 de 11 <span>Acceso y puntajes</span></p>
   <h1 tabindex="-1">Agrega la tabla de puntajes</h1>
   <p class="lead">Al ganar, tu nombre y tus intentos entran a una tabla con los cinco mejores puntajes.</p>
   <p>Esta mejora usa tres cosas que no vimos en clase. La IA te explicará cada una, y conviene que leas esa explicación porque te la pueden preguntar en la presentación.</p>
@@ -318,7 +318,7 @@ Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos,
 
 <!-- ============ BLOQUE 5 ============ -->
 <section class="stop" id="paso-10" data-n="10" data-block="Tu mejora" data-title="Tu propia mejora">
-  <p class="where">Estación 10 de 11 <span>Tu mejora</span></p>
+  <p class="where">Paso 10 de 11 <span>Tu mejora</span></p>
   <h1 tabindex="-1">Tu propia mejora</h1>
   <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
 
@@ -349,7 +349,7 @@ Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de m
 
 <!-- ============ CIERRE ============ -->
 <section class="stop" id="paso-11" data-n="11" data-block="Cierre" data-title="Sube tu juego y prepara tu presentación">
-  <p class="where">Estación 11 de 11 <span>Cierre</span></p>
+  <p class="where">Paso 11 de 11 <span>Cierre</span></p>
   <h1 tabindex="-1">Sube tu juego y prepara tu presentación</h1>
   <p class="lead">Sube todo a GitHub y ensaya tus tres minutos.</p>
 

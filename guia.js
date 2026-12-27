@@ -31,7 +31,7 @@
     a.href = '#' + s.id;
     var n = s.dataset.n;
     a.innerHTML = '<span class="dot' + (n ? '' : ' small') + '">' + (n || '') + '</span><span class="name">' + esc(s.dataset.title) + '</span>';
-    a.setAttribute('aria-label', (n ? 'Estación ' + n + ': ' : '') + s.dataset.title);
+    a.setAttribute('aria-label', (n ? 'Paso ' + n + ': ' : '') + s.dataset.title);
     li.appendChild(a);
     ol.appendChild(li);
     links[s.id] = a;
@@ -116,7 +116,7 @@
       var back = document.createElement('button');
       back.type = 'button';
       back.className = 'btn';
-      back.textContent = 'Volver a mi estación';
+      back.textContent = 'Volver a mi paso';
       back.addEventListener('click', function () { location.hash = '#' + (state.lastMain || mains[0].id); });
       foot.appendChild(back);
     } else {
@@ -132,7 +132,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'btn';
-        b.innerHTML = '<small>' + (nx.dataset.n ? 'Siguiente estación' : 'Siguiente') + '</small>' + esc(nx.dataset.title) + ' →';
+        b.innerHTML = '<small>' + (nx.dataset.n ? 'Siguiente paso' : 'Siguiente') + '</small>' + esc(nx.dataset.title) + ' →';
         b.addEventListener('click', function () {
           if (state.done.indexOf(s.id) === -1) state.done.push(s.id);
           save();
@@ -168,7 +168,7 @@
     var n = s.dataset.n;
     signDot.textContent = n || '';
     marker.textContent = n || '';
-    signWhere.textContent = n ? 'Estación ' + n + ' de ' + total : (s.dataset.block || s.dataset.title);
+    signWhere.textContent = n ? 'Paso ' + n + ' de ' + total : (s.dataset.block || s.dataset.title);
     place(links[s.id], !n);
     links[s.id].scrollIntoView({ block: 'nearest', inline: 'center' });
     flag.classList.toggle('on', !!resumed);

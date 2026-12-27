@@ -405,16 +405,22 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
 
+  <h2>1 · Los textos</h2>
   <div class="prompt">
-<pre>Quiero una pantalla de bienvenida que pida el nombre del jugador antes de jugar.
-
-Antes de escribir código, hazme un cuestionario y espera mis respuestas. Haz todas las preguntas en un solo mensaje, numeradas, con opciones con letra, acordes a mi temática y explicadas en una línea:
-1. El saludo (propón 3).
-2. El texto del botón (propón 3).
-3. Cómo aparece: pantalla completa, modal, drawer o dentro de la misma tarjeta.
-4. Cómo se quita al entrar: se desvanece, se desliza o sin animación.
-
-Cuando responda, resume en 4 líneas lo que elegí y constrúyelo.
+<pre>Quiero una pantalla de bienvenida que pida el nombre del jugador antes de jugar. Primero solo los textos: según mi temática, propónme 3 opciones. Cada una con el saludo, el texto para pedir el nombre y el texto del botón. Responde corto y numerado. Todavía no escribas código.</pre>
+  </div>
+  <p>Responde cuál eliges, por ejemplo «la 2», o pide cambios hasta que te guste.</p>
+  <h2>2 · La forma</h2>
+  <div class="prompt">
+<pre>Ahora hazme un cuestionario sobre cómo se verá la bienvenida y espera mis respuestas. Todas las preguntas en un solo mensaje, con opciones con letra explicadas en una línea:
+1. Cómo aparece: pantalla completa, modal, drawer o dentro de la misma tarjeta.
+2. Cómo se quita al entrar: se desvanece, se desliza o sin animación.
+Todavía no escribas código.</pre>
+  </div>
+  <p>Responde con las letras, por ejemplo <code>1b 2a</code>.</p>
+  <h2>3 · Constrúyela</h2>
+  <div class="prompt">
+<pre>Con los textos y la forma que elegí, resume en 4 líneas lo que vas a hacer y construye la bienvenida.
 
 Reglas fijas:
 - Sin nombre no se puede entrar: muestra un aviso.
@@ -425,7 +431,6 @@ Reglas fijas:
 - Mantén el estilo de mi temática.
 - Dame solo los bloques nuevos o los que cambian, y dime en qué archivo y en qué lugar va cada uno.</pre>
   </div>
-  <p>La IA te hará preguntas. Responde con las letras, por ejemplo <code>1b 2a 3c 4a</code>, o escribe tu propia idea en la que quieras.</p>
   <p>En este prompt deja <code>[nombre]</code> tal como está. Ahí la IA pondrá el nombre de quien juegue.</p>
 
   <h2>Revisa</h2>
@@ -452,27 +457,33 @@ Reglas fijas:
     <div><dt>Recorrer la lista</dt><dd>Repite la misma instrucción con cada partida para dibujar las filas de la tabla.</dd></div>
   </dl>
 
+  <h2>1 · Los textos</h2>
   <div class="prompt">
-<pre>Ahora quiero una tabla de mejores puntajes.
-
-Antes de escribir código, hazme un cuestionario y espera mis respuestas. Haz todas las preguntas en un solo mensaje, numeradas, con opciones con letra, acordes a mi temática y explicadas en una línea:
-1. El nombre del ranking (propón 3).
-2. Dónde se ve: debajo del juego, en un modal o en un drawer.
-3. Cuándo aparece: sola al ganar, con un botón «Ver ranking» o siempre visible.
-4. Cómo se destaca el primer puesto (propón 3).
-
-Cuando responda, resume en 4 líneas lo que elegí y constrúyelo.
+<pre>Ahora quiero una tabla de mejores puntajes. Primero solo los textos: según mi temática, propónme 3 opciones. Cada una con el nombre del ranking, los encabezados de las columnas y el mensaje cuando la tabla está vacía. Responde corto y numerado. Todavía no escribas código.</pre>
+  </div>
+  <p>Responde cuál eliges, por ejemplo «la 1», o pide cambios hasta que te guste.</p>
+  <h2>2 · La forma</h2>
+  <div class="prompt">
+<pre>Ahora hazme un cuestionario sobre cómo se verá la tabla y espera mis respuestas. Todas las preguntas en un solo mensaje, con opciones con letra explicadas en una línea:
+1. Dónde se ve: debajo del juego, en un modal o en un drawer.
+2. Cuándo aparece: sola al ganar, con un botón «Ver ranking» o siempre visible.
+3. Cómo se destaca el primer puesto (propón 3 según mi temática).
+Todavía no escribas código.</pre>
+  </div>
+  <p>Responde con las letras, por ejemplo <code>1a 2b 3c</code>.</p>
+  <h2>3 · Constrúyela</h2>
+  <div class="prompt">
+<pre>Con los textos y la forma que elegí, resume en 4 líneas lo que vas a hacer y construye la tabla.
 
 Reglas fijas:
 - Al ganar se guardan el nombre y la cantidad de intentos.
 - Se muestran los 5 mejores puntajes, ordenados de menos a más intentos.
 - Los puntajes no se deben borrar al recargar la página: usa localStorage.
 - Agrega un botón «Cambiar jugador» que vuelva a la bienvenida y deje una partida nueva: otro número secreto, sin intentos ni historial.
-- Mantén el estilo de mi temática.
 - Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos, recorrer una lista). Úsalas y explícame cada una en dos líneas, con un ejemplo tomado de mi propio código.
+- Mantén el estilo de mi temática.
 - Dame solo los bloques nuevos o los que cambian, y dime en qué archivo y en qué lugar va cada uno.</pre>
   </div>
-  <p>La IA te hará preguntas. Responde con las letras, por ejemplo <code>1b 2a 3c 4a</code>, o escribe tu propia idea en la que quieras.</p>
 
   <h2>Revisa</h2>
   <ul class="check">

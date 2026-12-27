@@ -47,28 +47,200 @@
   ol.appendChild(flag);
   rail.appendChild(ol);
 
-  // ----- Prompts: barra con Copiar y corchetes resaltados
-  document.querySelectorAll('.prompt').forEach(function (box) {
-    var pre = box.querySelector('pre');
-    var text = pre.textContent.replace(/^\n+|\s+$/g, '');
-    pre.innerHTML = esc(text).replace(/\[[^\]\n]+\]/g, '<mark>$&</mark>');
+  // ----- Prompts: barra con Copiar, corchetes resaltados y campos que arman el texto
+  state.fields = state.fields || {};
+  var code = {}; // archivos elegidos: solo en memoria, no se guardan
+  function mark(t) { return esc(t).replace(/\[[^\]\n]+\]|«[^»\n]+ líneas?»/g, '<mark>$&</mark>'); }
+
+  document.querySelectorAll('.prompt').forEach(function (prompt) {
+    var pre = prompt.querySelector('pre');
+    var template = pre.textContent.replace(/^\n+|\s+$/g, '');
+    var scope = prompt.closest('.adapt');
     var bar = document.createElement('div');
     bar.className = 'prompt-bar';
-    bar.innerHTML = '<span>' + (box.dataset.kind || 'Pídele a tu asistente') + '</span>';
+    bar.innerHTML = '<span>' + (prompt.dataset.kind || 'Pídele a tu asistente') + '</span>';
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy';
     btn.textContent = 'Copiar';
+    bar.appendChild(btn);
+    prompt.insertBefore(bar, pre);
+    var note = document.createElement('p');
+    note.className = 'prompt-note';
+    note.setAttribute('role', 'status');
+    prompt.appendChild(note);
+
+    var build = scope ? builder(scope, template) : function () { return { text: template, view: template }; };
+    function render() { pre.innerHTML = mark(build().view); note.textContent = ''; }
+    render();
+    if (scope) {
+      scope.addEventListener('input', render);
+      scope.addEventListener('change', render);
+      scope.addEventListener('refresh', render);
+    }
     btn.addEventListener('click', function () {
-      copy(text).then(function () {
+      var r = build();
+      if (r.need) {
+        note.textContent = 'Falta completar: ' + r.need.label + '.';
+        r.need.el.focus();
+        return;
+      }
+      copy(r.text).then(function () {
         btn.textContent = 'Copiado';
         btn.classList.add('ok');
+        if (r.files.length) note.textContent = 'Falta pegar a mano: ' + r.files.join(', ') + '.';
         setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800);
       });
     });
-    bar.appendChild(btn);
-    box.insertBefore(bar, pre);
   });
+
+  // Valor de un campo por su nombre; las opciones llevan su descripción entre paréntesis.
+  function value(scope, name) {
+    var els = scope.querySelectorAll('[name="' + name + '"]');
+    if (!els.length) return '';
+    if (els[0].type !== 'radio' && els[0].type !== 'checkbox') return els[0].value.trim();
+    return Array.prototype.filter.call(els, function (e) { return e.checked && e.value; }).map(function (e) {
+      var d = e.parentNode.querySelector('span');
+      var t = e.value;
+      if (name === 'estilo' || name === 'caracteristicas') t = t.toLowerCase() + ' (' + d.textContent + ')';
+      else if (name === 'fondo' || name === 'motivo') t = t.toLowerCase();
+      return t;
+    }).join(name === 'motivo' ? ', ' : ' y ');
+  }
+
+  function builder(scope, template) {
+    return function () {
+      var need = null, files = [], out = { text: [], view: [] };
+      template.split('\n').forEach(function (line) {
+        var drop = false;
+        var parts = { text: line, view: line };
+        (line.match(/\{[\w.]+\}/g) || []).forEach(function (token) {
+          var key = token.slice(1, -1), t, v;
+          if (key.indexOf('.') > -1) {
+            var f = code[scope.dataset.adapt + ':' + key];
+            if (f) { t = f.text; var n = f.lines; v = '«' + key + ' · ' + n + (n === 1 ? ' línea»' : ' líneas»'); }
+            else { t = v = '[pega aquí tu ' + key + ']'; files.push(key); }
+          } else {
+            t = value(scope, key);
+            if (key === 'funcion') t = value(scope, 'otra') || t;
+            if (key === 'caracteristicas') t = [t, value(scope, 'propia')].filter(Boolean).join(' y ');
+            if (key === 'error' && value(scope, 'sinerror')) t = 'no hay error';
+            var el = scope.querySelector('[name="' + key + '"]');
+            var box = scope.querySelector('[data-need="' + key + '"]');
+            var label = el && el.dataset.req;
+            if (!t && (label || box)) {
+              label = label || (key === 'funcion' ? 'elige una función' : 'elige o escribe una característica');
+              if (!need) need = { label: label, el: el };
+              t = '[' + label + ']';
+            }
+            if (!t) drop = true;
+            v = t;
+          }
+          parts.text = parts.text.split(token).join(t);
+          parts.view = parts.view.split(token).join(v);
+        });
+        if (!drop) { out.text.push(parts.text); out.view.push(parts.view); }
+      });
+      return { text: out.text.join('\n'), view: out.view.join('\n'), need: need, files: files };
+    };
+  }
+
+  // Campos: restaurar lo escrito y guardarlo
+  var fields = document.querySelectorAll('.adapt input:not([type=file]), .adapt textarea');
+  function keyOf(el) { return el.closest('.adapt').dataset.adapt + ':' + el.name; }
+  function remember(el) {
+    var k = keyOf(el);
+    if (el.type === 'radio' || el.type === 'checkbox') {
+      state.fields[k] = Array.prototype.filter.call(el.closest('.adapt').querySelectorAll('[name="' + el.name + '"]'), function (e) { return e.checked; }).map(function (e) { return e.value; });
+    } else state.fields[k] = el.value;
+    save();
+  }
+  fields.forEach(function (el) {
+    var v = state.fields[keyOf(el)];
+    if (v === undefined) return;
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = v.indexOf(el.value) > -1;
+    else el.value = v;
+  });
+  var picked = [];
+  fields.forEach(function (el) {
+    el.addEventListener('input', function () { remember(el); });
+    el.addEventListener('change', function () {
+      var max = +el.dataset.max;
+      if (max && el.checked) {
+        var on = Array.prototype.slice.call(el.closest('.adapt').querySelectorAll('[name="' + el.name + '"]:checked'));
+        if (on.length > max) {
+          var old = picked.filter(function (p) { return p !== el && p.checked; })[0] || on.filter(function (p) { return p !== el; })[0];
+          old.checked = false;
+        }
+        picked = picked.filter(function (p) { return p !== el; }).concat(el);
+      }
+      remember(el);
+    });
+  });
+  document.querySelectorAll('.adapt').forEach(function (s) { s.dispatchEvent(new Event('refresh')); });
+
+  // Sugerencias: data-add suma o quita una palabra; data-set escribe la idea completa
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    var el = chip.closest('.adapt').querySelector('[name="' + (chip.dataset.add || chip.dataset.set) + '"]');
+    var word = chip.textContent;
+    function list() { return el.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+    function sync() { chip.setAttribute('aria-pressed', chip.dataset.add ? list().indexOf(word) > -1 : el.value === word); }
+    chip.addEventListener('click', function () {
+      if (chip.dataset.set) el.value = word;
+      else {
+        var l = list(), i = l.indexOf(word);
+        if (i > -1) l.splice(i, 1); else l.push(word);
+        el.value = l.join(', ');
+      }
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    el.addEventListener('input', sync);
+    sync();
+  });
+
+  // Archivos: se leen en el navegador, no salen de la computadora
+  document.querySelectorAll('[data-files]').forEach(function (input) {
+    var scope = input.closest('.adapt');
+    var names = input.dataset.files.split(' ');
+    var listEl = input.closest('.field').querySelector('.files');
+    var wrong = [];
+    function paint() {
+      listEl.innerHTML = names.map(function (n) {
+        var f = code[scope.dataset.adapt + ':' + n];
+        return '<li class="' + (f ? 'ok' : '') + '"><code>' + n + '</code> ' + (f ? 'listo, ' + f.lines + (f.lines === 1 ? ' línea' : ' líneas') : 'falta') + '</li>';
+      }).join('') + wrong.map(function (n) {
+        return '<li class="bad">No usé <code>' + esc(n) + '</code>: el nombre debe ser ' + names.join(', ') + '.</li>';
+      }).join('');
+    }
+    input.addEventListener('change', function () {
+      var chosen = Array.prototype.slice.call(input.files);
+      wrong = chosen.filter(function (f) { return names.indexOf(f.name.toLowerCase()) === -1; }).map(function (f) { return f.name; });
+      Promise.all(chosen.map(function (file) {
+        var name = file.name.toLowerCase();
+        if (names.indexOf(name) === -1) return null;
+        return file.text().then(function (t) {
+          t = t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
+          code[scope.dataset.adapt + ':' + name] = { text: t, lines: t.split('\n').length };
+        });
+      })).then(function () {
+        input.value = '';
+        paint();
+        scope.dispatchEvent(new Event('refresh'));
+      });
+    });
+    paint();
+  });
+
+  // Paso 5: Rápido / Con tus gustos
+  function setMode(m) {
+    document.querySelectorAll('.mode').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m); });
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== m; });
+  }
+  document.querySelectorAll('.mode').forEach(function (b) {
+    b.addEventListener('click', function () { state.mode = b.dataset.mode; save(); setMode(state.mode); });
+  });
+  setMode(state.mode || 'rapido');
+
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });

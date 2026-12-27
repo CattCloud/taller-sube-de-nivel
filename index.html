@@ -148,6 +148,15 @@ git commit -m "punto de partida del taller"</pre>
   <h1 tabindex="-1">Dale contexto a la IA</h1>
   <p class="lead">Abre un chat nuevo en tu asistente y pega este prompt con tus tres archivos. Las reglas que pone valen para toda la conversación.</p>
 
+  <div class="adapt" data-adapt="contexto">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <p class="field-name" id="inf-l">Tus 3 archivos, juntos</p>
+      <label class="pick"><input type="file" multiple accept=".html,.css,.js" data-files="index.html styles.css script.js" aria-describedby="inf-l"><span>Elegir archivos</span></label>
+      <ul class="files" aria-live="polite"></ul>
+    </div>
+  </div>
   <div class="prompt">
 <pre>Actúa como mi tutor de programación. Soy estudiante principiante de un curso de desarrollo web y estoy mejorando mi juego «Adivina el Número», hecho con HTML, CSS y JavaScript.
 
@@ -165,15 +174,16 @@ Reglas para todas tus respuestas:
 Este es mi código actual. Por ahora no cambies nada: solo confirma que lo leíste y dime en 3 líneas qué hace el juego.
 
 index.html:
-[pega aquí tu index.html]
+{index.html}
 
 styles.css:
-[pega aquí tu styles.css]
+{styles.css}
 
 script.js:
-[pega aquí tu script.js]</pre>
+{script.js}</pre>
   </div>
-  <p>Reemplaza cada línea entre corchetes por el archivo completo. En VS Code lo copias con <kbd>Ctrl</kbd> + <kbd>A</kbd> y luego <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+  </div>
+  <p>Tus archivos se leen en tu navegador y no se envían a ningún lado. Si los cambias, vuelve a elegirlos. También puedes pegarlos a mano donde están los corchetes.</p>
 
   <h2>Revisa</h2>
   <ul class="check">
@@ -190,9 +200,100 @@ script.js:
   <h1 tabindex="-1">Elige tu temática</h1>
   <p class="lead">Tu juego necesita una idea propia que se note en los colores, la fuente y los mensajes. Si ya tienes una, anótala y sigue con el paso 6. Si no, pide propuestas.</p>
 
-  <div class="prompt">
-<pre>Quiero darle a mi juego una temática propia. Propónme 5 temáticas que tengan relación con adivinar un número (por ejemplo: magia, año de la suerte chino, oráculo). Para cada una dame, en una línea: el nombre, la idea y cómo hablarían los mensajes del juego. Todavía no escribas código.</pre>
+  <div class="modes" role="group" aria-label="Cómo quieres pedir propuestas">
+    <button type="button" class="mode" data-mode="rapido" aria-pressed="true">Rápido</button>
+    <button type="button" class="mode" data-mode="gustos" aria-pressed="false">Con tus gustos</button>
   </div>
+
+  <div data-panel="rapido">
+  <div class="prompt">
+<pre>Quiero darle a mi juego una temática propia. Propónme 5 temáticas que tengan relación con adivinar un número (por ejemplo: magia, año de la suerte chino, oráculo). Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google Fonts y un mensaje de ejemplo. Responde corto: solo la lista, sin imágenes, tablas ni recomendación. Todavía no escribas código.</pre>
+  </div>
+  </div>
+
+  <div data-panel="gustos" class="adapt" data-adapt="tema">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <fieldset class="field">
+      <legend>Estilo <small>cómo se ve · elige 1</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="estilo" value="Punk"><b>Punk</b> <span>negro con un color fuerte y letra rasgada</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Cyberpunk"><b>Cyberpunk</b> <span>ciudad futurista de noche con luces neón</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Caricatura"><b>Caricatura</b> <span>colores planos y letra gruesa</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Retro"><b>Retro</b> <span>como un videojuego antiguo</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Gótico"><b>Gótico</b> <span>negro, rojo vino y letra antigua</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Urbano"><b>Urbano</b> <span>grafiti y colores de aerosol</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="Minimalista"><b>Minimalista</b> <span>pocos colores y mucho espacio</span></label>
+        <label class="opt"><input type="radio" name="estilo" value="" checked><b>Que elija la IA</b></label>
+      </div>
+    </fieldset>
+    <fieldset class="field" data-need="caracteristicas">
+      <legend>Características <small>cómo se siente · elige 1 o 2</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="caracteristicas" value="Misterioso" data-max="2"><b>Misterioso</b> <span>pistas en clave, como un secreto</span></label>
+        <label class="opt"><input type="checkbox" name="caracteristicas" value="Desafiante" data-max="2"><b>Desafiante</b> <span>te reta cada vez que fallas</span></label>
+        <label class="opt"><input type="checkbox" name="caracteristicas" value="Tierno" data-max="2"><b>Tierno</b> <span>te anima con mensajes amables</span></label>
+        <label class="opt"><input type="checkbox" name="caracteristicas" value="Épico" data-max="2"><b>Épico</b> <span>cada intento es parte de una aventura</span></label>
+        <label class="opt"><input type="checkbox" name="caracteristicas" value="Elegante" data-max="2"><b>Elegante</b> <span>mensajes breves y formales</span></label>
+      </div>
+      <label class="field-name other" for="propia">Otra <small>escríbela con tus palabras</small></label>
+      <input type="text" id="propia" name="propia" placeholder="que se burle un poco cuando fallo" autocomplete="off">
+    </fieldset>
+    <fieldset class="field">
+      <legend>Fondo</legend>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="fondo" value="Claro"><b>Claro</b></label>
+        <label class="opt"><input type="radio" name="fondo" value="Oscuro"><b>Oscuro</b></label>
+        <label class="opt"><input type="radio" name="fondo" value="" checked><b>Que elija la IA</b></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="field-name" for="gusto">Me gusta <small>opcional</small></label>
+      <input type="text" id="gusto" name="gusto" placeholder="anime, gatos…" autocomplete="off">
+      <div class="chips">
+        <button type="button" class="chip" data-add="gusto">anime</button>
+        <button type="button" class="chip" data-add="gusto">fútbol</button>
+        <button type="button" class="chip" data-add="gusto">música</button>
+        <button type="button" class="chip" data-add="gusto">terror</button>
+        <button type="button" class="chip" data-add="gusto">animales</button>
+        <button type="button" class="chip" data-add="gusto">comida</button>
+        <button type="button" class="chip" data-add="gusto">espacio</button>
+      </div>
+    </div>
+  </div>
+  <div class="prompt">
+<pre>Quiero una temática propia para mi juego de adivinar un número.
+Estilo visual: {estilo}.
+Quiero que se sienta: {caracteristicas}.
+Fondo: {fondo}.
+Me gusta: {gusto}.
+Propónme 5 temáticas distintas entre sí que unan eso con adivinar un número. Usa en las 5 lo que te pedí. Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google Fonts y un mensaje de ejemplo. Responde corto: solo la lista, sin imágenes, tablas ni recomendación. Todavía no escribas código.</pre>
+  </div>
+  </div>
+
+  <details class="more adapt" data-adapt="otras">
+    <summary>¿Ninguna te convence?</summary>
+    <div class="maker">
+      <fieldset class="field">
+        <legend>Qué no te gustó <small>opcional</small></legend>
+        <div class="opts row">
+        <label class="opt"><input type="checkbox" name="motivo" value="Muy comunes"><b>Muy comunes</b></label>
+        <label class="opt"><input type="checkbox" name="motivo" value="Muy infantiles"><b>Muy infantiles</b></label>
+        <label class="opt"><input type="checkbox" name="motivo" value="No van conmigo"><b>No van conmigo</b></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="field-name" for="otro">Otra razón</label>
+        <input type="text" id="otro" name="otro" autocomplete="off">
+      </div>
+    </div>
+  <div class="prompt">
+<pre>Ninguna me convence. Dame otras 5 temáticas distintas, sin repetir las anteriores.
+Lo que no me gustó: {motivo}.
+Además: {otro}.
+Para cada una dame: nombre, idea en una línea, 3 colores, una fuente de Google Fonts y un mensaje de ejemplo. Responde corto: solo la lista, sin imágenes, tablas ni recomendación. Todavía no escribas código.</pre>
+  </div>
+  </details>
 
   <h2>Revisa</h2>
   <ul class="check">
@@ -207,8 +308,23 @@ script.js:
   <h1 tabindex="-1">Cambia el aspecto</h1>
   <p class="lead">Pide primero solo el aspecto: fondo, colores y fuente. Los textos van en el paso siguiente.</p>
 
+  <div class="adapt" data-adapt="aspecto">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="tema">La temática que elegiste <small>cópiala del chat, desde el nombre hasta el mensaje de ejemplo</small></label>
+      <textarea id="tema" name="tema" rows="5" data-req="pega o escribe tu temática"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-name" for="ajuste">¿Quieres cambiar algo? <small>opcional</small></label>
+      <input type="text" id="ajuste" name="ajuste" placeholder="el rojo más oscuro" autocomplete="off">
+    </div>
+  </div>
   <div class="prompt">
-<pre>Elijo esta temática: [escribe tu temática].
+<pre>Elijo esta temática: {tema}
+
+Usa los colores y la fuente de la temática que elegí.
+Cambia esto de la propuesta: {ajuste}.
 
 Primero solo el aspecto. Dame los cambios de styles.css:
 - fondo de la página,
@@ -216,6 +332,7 @@ Primero solo el aspecto. Dame los cambios de styles.css:
 - una fuente de Google Fonts que combine. Dame también su línea &lt;link&gt; y dónde pegarla en index.html.
 
 Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estructura: solo colores, fondo y fuente. Dame cada regla de CSS completa, para reemplazarla entera, y dime cuál reemplaza.</pre>
+  </div>
   </div>
 
   <h2>Revisa</h2>
@@ -239,6 +356,7 @@ Cuida que el texto se lea bien sobre su fondo. No cambies tamaños ni la estruct
 1. En index.html: el título, el subtítulo, el placeholder del input y el texto de los dos botones.
 2. En script.js: los textos y colores que le paso a mostrarMensaje(), los textos que devuelve obtenerPista(), y los colores de la tarjeta al ganar y al reiniciar, para que combinen con el nuevo diseño.
 
+Usa los mismos colores que pusiste en styles.css.
 No cambies la lógica del juego. Dime qué línea reemplazo y por cuál.</pre>
   </div>
 
@@ -321,19 +439,29 @@ Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos,
   <h1 tabindex="-1">Tu propia mejora</h1>
   <p class="lead">Esta la decides tú. Describe tu idea en una o dos frases y deja que la IA te cuente su plan antes de escribir código.</p>
 
+  <div class="adapt" data-adapt="mejora">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="mejora">Tu mejora <small>una o dos frases</small></label>
+      <textarea id="mejora" name="mejora" rows="3" data-req="describe tu mejora"></textarea>
+    </div>
+    <div class="field">
+      <p class="field-name">Si no tienes una idea, toca una</p>
+      <div class="chips">
+        <button type="button" class="chip" data-set="mejora">Límite de intentos con vidas y un «Game Over»</button>
+        <button type="button" class="chip" data-set="mejora">Niveles de dificultad: del 1 al 50, del 1 al 100 y del 1 al 500</button>
+        <button type="button" class="chip" data-set="mejora">Un sonido o una animación al ganar y al perder</button>
+        <button type="button" class="chip" data-set="mejora">Historial con pastillas de color según si el intento fue alto o bajo</button>
+      </div>
+    </div>
+  </div>
   <div class="prompt">
-<pre>Quiero agregar esta mejora a mi juego: [describe tu mejora en una o dos frases].
+<pre>Quiero agregar esta mejora a mi juego: {mejora}
 
 Antes de escribir código, dime en 3 líneas cómo lo harías y qué partes de mi código tocarías. Espera a que te diga «sí».</pre>
   </div>
-
-  <h2>Si no tienes una idea</h2>
-  <ul>
-    <li>Límite de intentos con vidas y un «Game Over».</li>
-    <li>Niveles de dificultad: del 1 al 50, del 1 al 100 y del 1 al 500.</li>
-    <li>Un sonido o una animación al ganar y al perder.</li>
-    <li>Historial con pastillas de color según si el intento fue alto o bajo.</li>
-  </ul>
+  </div>
 
   <h2>Revisa</h2>
   <ul class="check">
@@ -382,16 +510,39 @@ git push</pre>
   <h1 tabindex="-1">Cuando algo falla</h1>
   <p class="lead">Pegaste el código y el juego dejó de funcionar. Abre la consola con F12, copia el texto en rojo y pásale esto a la IA.</p>
 
+  <div class="adapt" data-adapt="falla">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="esperaba">Qué esperabas</label>
+      <input type="text" id="esperaba" name="esperaba" data-req="qué esperabas" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-name" for="paso">Qué pasó</label>
+      <input type="text" id="paso" name="paso" data-req="qué pasó" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-name" for="error">Error de la consola (F12) <small>el texto rojo</small></label>
+      <textarea id="error" name="error" rows="2" data-req="pega el texto rojo" data-unless="sinerror"></textarea>
+      <label class="inline"><input type="checkbox" name="sinerror" value="no hay error"> No hay error</label>
+    </div>
+    <div class="field">
+      <p class="field-name" id="scf-l">Tu script.js</p>
+      <label class="pick"><input type="file" accept=".html,.css,.js" data-files="script.js" aria-describedby="scf-l"><span>Elegir archivos</span></label>
+      <ul class="files" aria-live="polite"></ul>
+    </div>
+  </div>
   <div class="prompt">
 <pre>Pegué tu código y algo falló.
-- Qué esperaba: [escríbelo]
-- Qué pasó: [escríbelo]
-- Error de la consola (F12): [pega el texto rojo, o escribe «no hay error»]
+- Qué esperaba: {esperaba}
+- Qué pasó: {paso}
+- Error de la consola (F12): {error}
 
 Este es mi script.js como está ahora:
-[pega aquí tu script.js]
+{script.js}
 
 Dime cuál es la causa y dame solo la corrección.</pre>
+  </div>
   </div>
 
   <h2>Si en dos intentos no se arregla</h2>
@@ -407,8 +558,26 @@ Dime cuál es la causa y dame solo la corrección.</pre>
   <h1 tabindex="-1">Para entender tu código</h1>
   <p class="lead">Úsalo con cualquier función que la IA haya escrito y no puedas explicar con tus palabras.</p>
 
+  <div class="adapt" data-adapt="entender">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <fieldset class="field" data-need="funcion">
+      <legend>Qué función</legend>
+      <div class="opts row">
+        <label class="opt"><input type="radio" name="funcion" value="mostrarMensaje"><b>mostrarMensaje</b></label>
+        <label class="opt"><input type="radio" name="funcion" value="obtenerPista"><b>obtenerPista</b></label>
+        <label class="opt"><input type="radio" name="funcion" value="verificarIntento"><b>verificarIntento</b></label>
+        <label class="opt"><input type="radio" name="funcion" value="reiniciarJuego"><b>reiniciarJuego</b></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="field-name" for="otra">Otra <small>si la tuya tiene otro nombre</small></label>
+      <input type="text" id="otra" name="otra" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
   <div class="prompt">
-<pre>Explícame la función [nombre de la función] como si tuviera que explicársela a mis compañeros en un minuto: qué recibe, qué hace paso a paso y qué devuelve o qué cambia en la página. Sin tecnicismos nuevos.</pre>
+<pre>Explícame la función {funcion} como si tuviera que explicársela a mis compañeros en un minuto: qué recibe, qué hace paso a paso y qué devuelve o qué cambia en la página. Sin tecnicismos nuevos.</pre>
+  </div>
   </div>
 
   <p class="tip"><strong>Consejo</strong> Después de leer la respuesta, escribe encima de la función un comentario con tu propia explicación. Si no te sale, vuelve a preguntar.</p>

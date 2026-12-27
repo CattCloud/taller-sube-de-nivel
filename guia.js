@@ -114,7 +114,7 @@
       template.split('\n').forEach(function (line) {
         var drop = false;
         var parts = { text: line, view: line };
-        (line.match(/\{[\w.]+\??\}/g) || []).forEach(function (token) {
+        (line.match(/\{[\w.-]+\??\}/g) || []).forEach(function (token) {
           var key = token.slice(1, -1), t, v;
           var optional = key.slice(-1) === '?';
           if (optional) key = key.slice(0, -1);

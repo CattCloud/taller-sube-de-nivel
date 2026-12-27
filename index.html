@@ -362,17 +362,30 @@ Dame, en este orden:
   <h1 tabindex="-1">Cambia los textos y mensajes</h1>
   <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
 
+  <div class="adapt" data-adapt="textos">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <fieldset class="field">
+      <legend>Emojis</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="emojis" value="Usa en cada mensaje y botón un emoji que combine con la temática." checked><b>Con emojis</b> <span>uno en cada mensaje, acorde a tu temática</span></label>
+        <label class="opt"><input type="radio" name="emojis" value="No uses emojis en ningún texto y quita los que ya hay."><b>Sin emojis</b> <span>solo texto</span></label>
+      </div>
+    </fieldset>
+  </div>
   <div class="prompt">
 <pre>Ahora los textos, con la misma temática:
 1. En index.html: el título visible (h1) y el de la pestaña (title), el subtítulo, el placeholder del input y el texto de los dos botones.
-2. En script.js: los textos que le paso a mostrarMensaje() y los que devuelve obtenerPista(), con sus emojis.
+2. En script.js: los textos que le paso a mostrarMensaje() y los que devuelve obtenerPista().
 
 Reglas para los textos:
 - Cada mensaje en máximo 8 palabras, sin contar la pista.
 - En los mensajes debe entenderse si me pasé o me quedé corto.
 - Las cuatro pistas deben dejar claro el orden, de muy cerca a muy lejos.
+- {emojis}
 
 No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: dame solo el archivo, la línea actual, la línea nueva y cómo probarlo.</pre>
+  </div>
   </div>
 
   <h2>Revisa</h2>
@@ -392,14 +405,37 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
   <h1 tabindex="-1">Pide el nombre del jugador</h1>
   <p class="lead">Antes de jugar, el juego mostrará una pantalla de bienvenida que pide el nombre.</p>
 
+  <h2>1 · Pide propuestas</h2>
   <div class="prompt">
-<pre>Quiero que el juego pida el nombre del jugador antes de empezar:
-- Al abrir la página se ve solo una pantalla de bienvenida, con un input para el nombre y un botón «Entrar».
+<pre>Antes de jugar quiero una pantalla de bienvenida que pida el nombre. Según mi temática, propónme 3 bienvenidas distintas. Para cada una dame: el saludo, el texto para pedir el nombre, el texto del botón y cómo entra al juego (una animación sencilla). Responde corto, numeradas, sin introducción. Todavía no escribas código.</pre>
+  </div>
+
+  <h2>2 · Elige y constrúyela</h2>
+  <div class="adapt" data-adapt="bienvenida">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="bienvenida">La bienvenida que elegiste <small>cópiala del chat</small></label>
+      <textarea id="bienvenida" name="bienvenida" rows="4" data-req="pega la bienvenida que elegiste"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-name" for="bienvenida-cambio">¿Qué le cambias? <small>opcional</small></label>
+      <input type="text" id="bienvenida-cambio" name="bienvenida-cambio" autocomplete="off">
+    </div>
+  </div>
+  <div class="prompt">
+<pre>Construye esta bienvenida:
+{bienvenida}
+Cambia esto de la propuesta: {bienvenida-cambio}.
+
+Cómo debe funcionar:
+- Al abrir la página se ve solo la pantalla de bienvenida, con un input para el nombre y un botón.
 - Si el nombre está vacío, muestra un aviso y no deja entrar.
 - Al entrar se oculta la bienvenida, aparece el juego y arriba dice «Jugador: [nombre]».
 - Guarda el nombre en una variable, porque lo usaré después.
 
-Mantén el estilo de mi temática.</pre>
+Mantén el estilo de mi temática. Dame solo los bloques nuevos o los que cambian, y dime en qué archivo y en qué lugar va cada uno.</pre>
+  </div>
   </div>
   <p>En este prompt deja <code>[nombre]</code> tal como está. Ahí la IA pondrá el nombre de quien juegue.</p>
 
@@ -426,14 +462,37 @@ Mantén el estilo de mi temática.</pre>
     <div><dt>Recorrer la lista</dt><dd>Repite la misma instrucción con cada partida para dibujar las filas de la tabla.</dd></div>
   </dl>
 
+  <h2>1 · Pide propuestas</h2>
   <div class="prompt">
-<pre>Ahora quiero una tabla de mejores puntajes:
-- Cuando el jugador gana, se guardan su nombre y su cantidad de intentos.
-- Debajo del juego se muestra una tabla con los 5 mejores puntajes, ordenados de menos a más intentos.
-- Los puntajes no se deben borrar al recargar la página: usa localStorage.
-- Agrega un botón «Cambiar jugador» que vuelva a la pantalla de bienvenida, para que juegue otra persona.
+<pre>Al ganar quiero guardar el puntaje y mostrar una tabla con los 5 mejores. Según mi temática, propónme 3 diseños de tabla distintos. Para cada uno dame: el nombre del ranking, los encabezados de las columnas, cómo se destaca el primer puesto y el mensaje cuando está vacía. Responde corto, numerados, sin introducción. Todavía no escribas código.</pre>
+  </div>
 
-Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos, recorrer una lista). Úsalas y explícame cada una en dos líneas, con un ejemplo tomado de mi propio código.</pre>
+  <h2>2 · Elige y constrúyela</h2>
+  <div class="adapt" data-adapt="tabla">
+  <div class="maker">
+    <p class="maker-title">Arma tu prompt</p>
+    <div class="field">
+      <label class="field-name" for="tabla">La tabla que elegiste <small>cópiala del chat</small></label>
+      <textarea id="tabla" name="tabla" rows="4" data-req="pega la tabla que elegiste"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-name" for="tabla-cambio">¿Qué le cambias? <small>opcional</small></label>
+      <input type="text" id="tabla-cambio" name="tabla-cambio" autocomplete="off">
+    </div>
+  </div>
+  <div class="prompt">
+<pre>Construye esta tabla de puntajes:
+{tabla}
+Cambia esto de la propuesta: {tabla-cambio}.
+
+Cómo debe funcionar:
+- Cuando el jugador gana, se guardan su nombre y su cantidad de intentos.
+- Debajo del juego se muestran los 5 mejores puntajes, ordenados de menos a más intentos.
+- Los puntajes no se deben borrar al recargar la página: usa localStorage.
+- Agrega un botón «Cambiar jugador» que vuelva a la bienvenida y deje una partida nueva: otro número secreto, sin intentos ni historial.
+
+Mantén el estilo de mi temática. Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos, recorrer una lista). Úsalas y explícame cada una en dos líneas, con un ejemplo tomado de mi propio código. Dame solo los bloques nuevos o los que cambian, y dime en qué archivo y en qué lugar va cada uno.</pre>
+  </div>
   </div>
 
   <h2>Revisa</h2>
@@ -441,7 +500,7 @@ Vas a necesitar cosas que todavía no he visto (localStorage, listas de objetos,
     <li>Al ganar, tu nombre aparece en la tabla con tus intentos.</li>
     <li>La tabla está ordenada de menos a más intentos.</li>
     <li>Recargas la página y los puntajes siguen ahí.</li>
-    <li>«Cambiar jugador» vuelve a la bienvenida.</li>
+    <li>«Cambiar jugador» vuelve a la bienvenida y empieza una partida limpia.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tabla de puntajes"</code>.</li>
   </ul>
 

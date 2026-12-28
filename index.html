@@ -64,7 +64,7 @@
   <p class="where">Paso 1 de 11 <span>Punto de partida</span></p>
   <h1 tabindex="-1">Ten tu juego listo</h1>
   <p class="lead">Necesitas el juego como quedó al final del Lab 11: la tarjeta, las pistas, el historial y el botón para jugar de nuevo.</p>
-  <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. Después pasas las mejoras a tu propio juego.</p>
+  <p>Si tu juego está completo, trabaja sobre él. Si le falta algo o no funciona, descarga el proyecto base y sigue el taller con ese. En el paso 11 lo subes a tu GitHub.</p>
 
   <p class="actions">
     <a class="btn" href="adivina-el-numero-base.zip" download>Descargar el proyecto base</a>
@@ -650,12 +650,47 @@ Reglas fijas:
   <h1 tabindex="-1">Sube tu juego y prepara tu presentación</h1>
   <p class="lead">Sube todo a GitHub y ensaya tus tres minutos.</p>
 
+  <div class="modes" role="group" aria-label="Con qué juego trabajaste">
+    <button type="button" class="mode" data-mode="propio" aria-pressed="true">Usé mi propio juego</button>
+    <button type="button" class="mode" data-mode="base" aria-pressed="false">Descargué el proyecto base</button>
+  </div>
+
+  <div data-panel="propio">
+  <p>Tu carpeta ya está conectada con tu repositorio en GitHub. Solo falta subir los cambios.</p>
   <div class="prompt" data-kind="Terminal">
 <pre>git add .
 git commit -m "mejoras del taller"
 git push</pre>
   </div>
-  <p>Si trabajaste sobre el proyecto base, copia antes <code>index.html</code>, <code>styles.css</code>, <code>script.js</code> y <code>estilos.js</code> a la carpeta de tu repositorio <code>guess-number-js</code>. Si tu tabla está en una ventana nueva, copia también <code>ranking.html</code>.</p>
+  </div>
+
+  <div data-panel="base" class="adapt" data-adapt="subir">
+  <p>Tu carpeta guarda commits desde el paso 3, pero todavía no está conectada con GitHub. Esto se hace una sola vez.</p>
+  <h2>1 · Crea un repositorio vacío</h2>
+  <ol>
+    <li>Entra a <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>.</li>
+    <li>Ponle de nombre <code>guess-number-js</code>. Si ya tienes uno con ese nombre, usa <code>guess-number-taller</code>.</li>
+    <li>Déjalo público y sin README, sin .gitignore y sin licencia.</li>
+    <li>Créalo y copia la dirección que termina en <code>.git</code>.</li>
+  </ol>
+  <h2>2 · Conéctalo y sube tu juego</h2>
+  <div class="maker">
+    <div class="field">
+      <label class="field-name" for="remoto">La dirección de tu repositorio</label>
+      <input type="text" id="remoto" name="remoto" data-req="pega la dirección de tu repositorio" placeholder="https://github.com/tu-usuario/guess-number-taller.git" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+  <div class="prompt" data-kind="Terminal">
+<pre>git add .
+git commit -m "mejoras del taller"
+git branch -M main
+git remote add origin {remoto}
+git push -u origin main</pre>
+  </div>
+  <p>Desde ahora, para subir otro cambio basta con <code>git push</code> después de cada commit.</p>
+  </div>
+
+  <p>Si la terminal responde «nothing to commit», ya habías guardado todo. Sigue con lo demás.</p>
 
   <h2>Tu presentación</h2>
   <ol>

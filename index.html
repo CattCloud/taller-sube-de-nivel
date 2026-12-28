@@ -346,11 +346,11 @@ Dame, en este orden:
 <section class="stop" id="paso-6" data-n="6" data-block="Tu temática" data-title="Cambia los textos y mensajes">
   <p class="where">Paso 6 de 11 <span>Tu temática</span></p>
   <h1 tabindex="-1">Cambia los textos y mensajes</h1>
-  <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria.</p>
+  <p class="lead">Ahora el juego tiene que hablar con tu temática: el título, los botones, las pistas y el mensaje de victoria. La IA te propone, tú eliges y recién entonces cambias tus archivos.</p>
 
   <div class="adapt" data-adapt="textos">
+  <h2>1 · Las propuestas</h2>
   <div class="maker">
-    <p class="maker-title">Arma tu prompt</p>
     <fieldset class="field">
       <legend>Emojis</legend>
       <div class="opts">
@@ -360,7 +360,30 @@ Dame, en este orden:
     </fieldset>
   </div>
   <div class="prompt">
-<pre>Ahora los textos, con la misma temática:
+<pre>Ahora los textos, con la misma temática. Primero solo propuestas: dame 3 opciones que se distingan por cómo le hablan al jugador. Para cada una:
+- Cómo habla, en una línea.
+- Título, subtítulo y texto de los dos botones (adivinar y jugar de nuevo).
+- Las cuatro pistas de obtenerPista(), de muy cerca a muy lejos.
+- El mensaje al ganar.
+
+Reglas para los textos:
+- Cada mensaje en máximo 8 palabras.
+- Las cuatro pistas deben dejar claro el orden, de muy cerca a muy lejos.
+- {emojis}
+
+Responde corto y numerado, sin recomendación. Todavía no escribas código.</pre>
+  </div>
+  <h2>2 · Cámbialos en tu juego</h2>
+  <div class="maker">
+    <div class="field">
+      <label class="field-name" for="eleccion6">¿Cuál elegiste? <small>el número y, si quieres, algún cambio</small></label>
+      <input type="text" id="eleccion6" name="eleccion6" data-req="escribe cuál elegiste" placeholder="la 2, pero con el título de la 1" autocomplete="off">
+    </div>
+  </div>
+  <div class="prompt">
+<pre>De los textos, elijo: {eleccion6}
+
+Usa esos textos tal como los elegí. Los que falten, escríbelos con la misma forma de hablar. Cambia:
 1. En index.html: el título visible (h1) y el de la pestaña (title), el subtítulo, el placeholder del input y el texto de los dos botones.
 2. En script.js: los textos que le paso a mostrarMensaje() y los que devuelve obtenerPista().
 
@@ -376,8 +399,9 @@ No cambies colores ni la lógica del juego. Sin introducción ni explicaciones: 
 
   <h2>Revisa</h2>
   <ul class="check">
-    <li>El título, el subtítulo y los botones usan tu temática.</li>
-    <li>Las pistas y los mensajes cambiaron.</li>
+    <li>Elegiste una de las propuestas antes de pedir el cambio.</li>
+    <li>El título, el subtítulo, los botones y las pistas son los que elegiste.</li>
+    <li>Los demás mensajes hablan de la misma forma.</li>
     <li>Sin mirar el código, entiendes por la pista si estás cerca o lejos.</li>
     <li>Hiciste commit: <code>git add .</code> y <code>git commit -m "tema: textos y mensajes"</code>.</li>
   </ul>
